@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gönül Köprümüz: Aile | Gülen Muharrem Pakoğlu Ortaokulu PDR Birimi</title>
-    
-    <!-- Google Fonts: Playfair Display (Editoryal Serif) & Plus Jakarta Sans (Modern Sans-Serif) -->
+    <title>Gönül Köprümüz: Aile | Gülen Muharrem Pakoğlu Ortaokulu — Rehberlik ve Psikolojik Danışma Servisi</title>
+
+    <!-- Google Fonts: Lora (Serif) & Nunito (Sans-Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -18,20 +18,22 @@
                 extend: {
                     colors: {
                         cream: '#FAF6F0',
-                        sand: '#F3ECE1',
-                        sandDark: '#E6DAC8',
-                        terracotta: '#C86D51',
-                        terracottaDark: '#AE583D',
+                        sand: '#F2E8DC',
+                        borderSand: '#E6D8C8',
+                        terracotta: '#C26D4F',
+                        terracottaDark: '#A55438',
+                        terracottaSoft: '#F7E5DC',
                         sage: '#6E8B74',
-                        sageLight: '#EBF0EC',
-                        honey: '#D9A05B',
-                        honeyLight: '#FBF3E6',
-                        espresso: '#3A2E2A',
-                        cocoa: '#6B5B54'
+                        sageDark: '#546F5A',
+                        sageSoft: '#E5EFE7',
+                        ochre: '#D99B52',
+                        ochreSoft: '#FBF0DF',
+                        espresso: '#3D2E27',
+                        muted: '#6E5D55'
                     },
                     fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                        serif: ['"Lora"', 'Georgia', 'serif'],
+                        sans: ['"Nunito"', 'system-ui', 'sans-serif']
                     }
                 }
             }
@@ -41,573 +43,477 @@
     <style>
         body {
             background-color: #FAF6F0;
-            color: #3A2E2A;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #3D2E27;
+            font-family: 'Nunito', system-ui, sans-serif;
             scroll-behavior: smooth;
         }
 
-        /* Sayfa Geçiş Animasyonu */
+        /* Sayfa geçiş animasyonu */
         .page-section {
             display: none;
-            animation: fadeSlideIn 0.4s ease-out forwards;
+            animation: fadeSlide 0.35s ease-out forwards;
         }
         .page-section.active {
             display: block;
         }
-        @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Yatay kaydırma çubuğunu gizleme (mobil navigasyon için) */
+        /* Mobil sekme kaydırma çubuğunu gizle */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Sohbet Kartı Animasyonu */
-        @keyframes cardPop {
-            0% { opacity: 0; transform: scale(0.95) translateY(8px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .card-pop {
-            animation: cardPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
         /* Yazdırma (PDF) Stilleri */
         @media print {
-            body { background: white !important; }
+            body { background: #ffffff !important; }
             .no-print { display: none !important; }
             .page-section { display: block !important; page-break-after: always; }
+            .page-section:last-of-type { page-break-after: auto; }
             .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-terracotta/20 selection:text-espresso">
 
-    <!-- ÜST KURUMSAL BANT -->
-    <header class="bg-espresso text-cream py-2.5 px-4 border-b border-terracotta/30 no-print">
-        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-honey"></span>
-                <span class="font-medium tracking-wide">Gülen Muharrem Pakoğlu Ortaokulu</span>
-                <span class="hidden sm:inline text-sandDark/60">|</span>
-                <span class="hidden sm:inline text-sandDark">Rehberlik ve Psikolojik Danışma Birimi</span>
+    <!-- YAPIŞKAN ÜST BAR VE SEKME MENÜSÜ -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-borderSand shadow-sm no-print">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col gap-2.5">
+            <!-- Kurum Başlığı -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-serif font-bold text-lg text-terracottaDark">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block"></span>
+                    Gönül Köprümüz: Aile
+                </div>
+                <div class="text-xs sm:text-sm font-semibold text-muted">
+                    Gülen Muharrem Pakoğlu Ortaokulu — Rehberlik ve Psikolojik Danışma Servisi
+                </div>
             </div>
-            <div class="flex items-center gap-3">
-                <span class="bg-terracotta/90 text-white px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide">Aile Yılı Özel Sayısı</span>
-                <button onclick="window.print()" class="flex items-center gap-1.5 bg-cream/10 hover:bg-cream/20 text-cream px-3 py-1 rounded-lg transition cursor-pointer" title="Bülteni Yazdır veya PDF Kaydet">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                    <span class="hidden sm:inline font-medium">Yazdır / PDF</span>
-                </button>
-            </div>
+
+            <!-- 6 Sayfa Sekme Menüsü -->
+            <nav id="navTabs" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="Bülten Sayfaları">
+                <button onclick="goToPage(1)" data-page="1" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">1. Kapak</button>
+                <button onclick="goToPage(2)" data-page="2" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">2. Bağ Kuran İletişim</button>
+                <button onclick="goToPage(3)" data-page="3" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">3. Dijital Denge</button>
+                <button onclick="goToPage(4)" data-page="4" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">4. Evde Uygulamalar</button>
+                <button onclick="goToPage(5)" data-page="5" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">5. Kültür &amp; Keşif</button>
+                <button onclick="goToPage(6)" data-page="6" class="nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">6. İletişim Termometresi</button>
+            </nav>
         </div>
     </header>
 
-    <!-- YAPIŞKAN SAYFA GEZİNTİ ÇUBUĞU -->
-    <nav class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sandDark shadow-sm no-print">
-        <div class="max-w-5xl mx-auto px-3 sm:px-4">
-            <div id="navTabs" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2.5">
-                <button onclick="goToPage(1)" data-page="1" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">1. Kapak & Editörden</button>
-                <button onclick="goToPage(2)" data-page="2" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">2. Bağ Kuran İletişim</button>
-                <button onclick="goToPage(3)" data-page="3" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">3. Dijital Denge</button>
-                <button onclick="goToPage(4)" data-page="4" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">4. Evde Birlikte</button>
-                <button onclick="goToPage(5)" data-page="5" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">5. Kültür & Sanat</button>
-                <button onclick="goToPage(6)" data-page="6" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">6. Termometre & Kapanış</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- ANA İÇERİK ALANI -->
+    <!-- ANA İÇERİK -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-10">
 
-        <!-- ===================================================================== -->
-        <!-- SAYFA 1: KAPAK & EDİTÖRDEN -->
-        <!-- ===================================================================== -->
+        <!-- ========================================================= -->
+        <!-- SAYFA 1: KAPAK & SERVİSTEN MERHABA -->
+        <!-- ========================================================= -->
         <section id="page-1" class="page-section active">
-            <!-- Dergi Kapağı Hero -->
-            <div class="relative overflow-hidden bg-gradient-to-br from-sand via-cream to-honeyLight border border-sandDark rounded-3xl p-7 sm:p-12 shadow-sm mb-8">
-                <!-- Dekoratif SVG -->
-                <svg class="absolute -right-10 -top-10 w-64 h-64 text-terracotta/10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
-                    <path d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,72.4,41.4C63.4,53.6,51,63.4,37.1,70.5C23.2,77.6,7.8,82,-7.3,81.3C-22.4,80.6,-37.2,74.8,-50.1,65.7C-63,56.6,-74,44.2,-80.2,29.6C-86.4,15,-87.8,-1.8,-83.5,-17.1C-79.2,-32.4,-69.2,-46.2,-56.3,-54.1C-43.4,-62,-27.6,-64,-13.1,-69.3C1.4,-74.6,14.6,-83.2,29.1,-82.3C43.6,-81.4,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
-                </svg>
-
-                <div class="relative z-10 max-w-2xl">
-                    <div class="inline-flex items-center gap-2 bg-white/80 border border-terracotta/25 text-terracotta px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-5">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+            <!-- Dergi Kapağı -->
+            <div class="bg-gradient-to-br from-[#F6E6D8] via-[#EFE1D1] to-[#E7EFE8] border border-borderSand rounded-3xl p-6 sm:p-10 text-center shadow-sm mb-6">
+                <div class="inline-block bg-white/85 border border-borderSand px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-espresso mb-4">
+                    Gülen Muharrem Pakoğlu Ortaokulu — Rehberlik ve Psikolojik Danışma Servisi
+                </div>
+                <div class="block mb-3">
+                    <span class="inline-block bg-terracottaSoft text-terracottaDark text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
                         Aile Yılı Özel E-Bülteni
+                    </span>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-terracottaDark leading-tight mb-3">
+                    Gönül Köprümüz: Aile
+                </h1>
+                <p class="font-serif italic text-base sm:text-xl text-espresso max-w-2xl mx-auto mb-6">
+                    “Aynı Çatı Altında, Aynı Kalpte: Ortaokul Çağında Çocuğumuzla Bağı Güçlendirmek”
+                </p>
+
+                <!-- TEK GÖRSEL ALANI: kapak.jpg + Yedek Çerçeve + Yerel Önizleme Seçici -->
+                <div class="max-w-2xl mx-auto mt-4">
+                    <!-- Görsel Başarıyla Yüklendiğinde -->
+                    <div id="coverImageWrap" class="rounded-2xl overflow-hidden border-4 border-white/90 shadow-md bg-white">
+                        <img id="coverImage"
+                             src="kapak.jpg"
+                             alt="Mutfakta hep birlikte yemek hazırlayan mutlu aile"
+                             class="w-full h-auto max-h-[420px] object-cover block"
+                             onerror="handleCoverError()">
                     </div>
-                    <h1 class="font-serif text-4xl sm:text-6xl font-bold text-espresso leading-tight mb-4">
-                        Gönül Köprümüz: <span class="text-terracotta italic">Aile</span>
-                    </h1>
-                    <p class="text-base sm:text-lg text-cocoa leading-relaxed mb-6">
-                        Ortaokul Velileri İçin Rehberlik, İletişim ve Birlikte Büyüme Bülteni
-                    </p>
-                    <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-cocoa/90 pt-4 border-t border-sandDark/70">
-                        <span class="font-semibold text-espresso">Gülen Muharrem Pakoğlu Ortaokulu</span>
-                        <span>•</span>
-                        <span>Rehberlik ve Psikolojik Danışma Birimi</span>
+
+                    <!-- kapak.jpg Henüz Klasörde Yoksa Görünecek Şık Çerçeve -->
+                    <div id="coverFallback" class="hidden rounded-2xl border-2 border-dashed border-terracotta/50 bg-cream/90 p-7 sm:p-9 text-center">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-terracottaSoft text-terracottaDark flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <p class="font-serif font-semibold text-espresso text-sm sm:text-base mb-2">
+                            Kapak görselini (<strong>kapak.jpg</strong>) aynı klasöre koyduğunuzda burada otomatik görünecektir.
+                        </p>
+                        <p class="text-xs text-muted mb-4">
+                            Dilerseniz bilgisayarınızdan bir görsel seçerek yerel önizleme yapabilirsiniz:
+                        </p>
+                        <label for="localCoverInput" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition cursor-pointer no-print">
+                            <span>Görseli Önizle</span>
+                            <input id="localCoverInput" type="file" accept="image/*" class="hidden" onchange="previewLocalCover(event)">
+                        </label>
                     </div>
                 </div>
             </div>
 
-            <!-- Editörden Mesajı -->
-            <div class="bg-white border border-sandDark rounded-3xl p-6 sm:p-9 shadow-sm mb-8">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-2xl bg-sageLight text-sage flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                    </div>
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-sage">Editörden</span>
-                        <h2 class="font-serif text-2xl font-bold text-espresso">Hem Sağlam Kökler, Hem Özgür Kanatlar</h2>
-                    </div>
+            <!-- Servisten Merhaba -->
+            <div class="bg-white border border-borderSand border-l-4 border-l-terracotta rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+                <span class="inline-block bg-sageSoft text-sageDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                    Servisten Merhaba
+                </span>
+                <h2 class="font-serif text-2xl font-bold text-espresso mb-3">Değerli Velilerimiz,</h2>
+                <div class="space-y-3 text-sm sm:text-base text-espresso leading-relaxed">
+                    <p>
+                        Ortaokul yılları; çocuklarımızın hem çocukluğun sıcaklığına ihtiyaç duyduğu hem de kendi kimliğini keşfetmeye başladığı çok özel bir geçiş dönemidir. Bu dönemde bazen aynı evin içinde iki farklı dil konuşuyormuş gibi hissedebilir, <em>“Eskiden her şeyi anlatırdı, şimdi sadece ‘iyiyim’ diyor”</em> diyebilirsiniz.
+                    </p>
+                    <p>
+                        <strong>Aile Yılı</strong> vesilesiyle hazırladığımız bu dijital e-bülteni; yalnızca okuyup geçeceğiniz bir metin değil, akşam sofrasında birlikte güleceğiniz, buzdolabına asacağınız ve çocuğunuzla aranızdaki gönül köprüsünü tazeleyeceğiniz yaşayan bir rehber olarak tasarladık.
+                    </p>
+                    <p>
+                        Unutmayalım: Mükemmel ebeveyn olmak zorunda değiliz; çocuğumuza kalpten eşlik eden, dinleyen ve birlikte öğrenen bir aile olmak yeterlidir.
+                    </p>
                 </div>
-                <div class="space-y-4 text-cocoa leading-relaxed text-sm sm:text-base">
-                    <p>
-                        Değerli Velilerimiz,
-                    </p>
-                    <p>
-                        Ortaokul yılları, çocuklarımızın çocukluktan ergenliğe adım attığı; kendi kimliğini keşfetmeye, bağımsızlaşmaya ve dünyayı kendi gözleriyle sorgulamaya başladığı çok özel bir <strong>köprü dönemidir</strong>. Bu dönemde çocuğumuzun bir yandan özgürleşmek için <em>kanatlara</em>, diğer yandan fırtınalı havalarda sığınabileceği sağlam aile <em>köklerine</em> ihtiyacı vardır.
-                    </p>
-                    <p>
-                        Millî Eğitim Bakanlığımızın değerler eğitimi ve aile-okul iş birliği vizyonu doğrultusunda, <strong>Aile Yılı</strong>'na özel olarak hazırladığımız bu e-bültende; klasik tavsiyeler yerine evinizde hemen uygulayabileceğiniz etkileşimli araçlara, sohbet kartlarına, dijital denge sözleşmesine ve birlikte yapabileceğiniz keyifli aktivitelere yer verdik.
-                    </p>
-                    <p class="font-medium text-espresso italic pt-2">
-                        Çocuğunuzla kurduğunuz her samimi sohbetin, onun geleceğine atılan en güçlü imza olması dileğiyle... Keyifli okumalar!
-                    </p>
+                <div class="mt-5 pt-4 border-t border-borderSand font-bold text-terracottaDark text-sm sm:text-base">
+                    Gülen Muharrem Pakoğlu Ortaokulu — Rehberlik ve Psikolojik Danışma Servisi
                 </div>
             </div>
 
-            <!-- Etkileşimli "Bu Sayıda Neler Var?" -->
-            <div>
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso mb-4 flex items-center gap-2">
-                    <span class="w-1.5 h-6 bg-terracotta rounded-full"></span>
-                    Bu Sayıda Neler Var?
-                </h3>
+            <!-- Bu Sayıda Neler Var? -->
+            <div class="bg-white border border-borderSand rounded-2xl p-6 sm:p-8 shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-espresso mb-1">Bu Sayıda Neler Var?</h3>
+                <p class="text-xs sm:text-sm text-muted mb-5">Gitmek istediğiniz bölüme dokunabilirsiniz.</p>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <button onclick="goToPage(2)" class="text-left bg-white hover:bg-sand/50 border border-sandDark rounded-2xl p-5 transition group cursor-pointer shadow-sm">
-                        <span class="text-xs font-bold text-terracotta uppercase tracking-wider">Sayfa 2</span>
-                        <h4 class="font-serif text-lg font-bold text-espresso mt-1 group-hover:text-terracotta transition">Bağ Kuran İletişim</h4>
-                        <p class="text-xs sm:text-sm text-cocoa mt-1.5">Tıkla-dönüştür Soru Dönüşüm Kartları ile tek kelimelik cevapları derin sohbetlere çevirin.</p>
+                    <button onclick="goToPage(2)" class="text-left bg-cream hover:bg-sand/60 border border-borderSand hover:border-terracotta rounded-2xl p-4 transition cursor-pointer">
+                        <span class="text-xs font-extrabold uppercase text-terracotta">Sayfa 2</span>
+                        <h4 class="font-serif font-bold text-base text-espresso mt-1">Bağ Kuran İletişim</h4>
+                        <p class="text-xs sm:text-sm text-muted mt-1">Alışıldık soruları sohbet açan ifadelere dönüştüren 6 etkileşimli kart.</p>
                     </button>
-                    <button onclick="goToPage(3)" class="text-left bg-white hover:bg-sand/50 border border-sandDark rounded-2xl p-5 transition group cursor-pointer shadow-sm">
-                        <span class="text-xs font-bold text-sage uppercase tracking-wider">Sayfa 3</span>
-                        <h4 class="font-serif text-lg font-bold text-espresso mt-1 group-hover:text-sage transition">Dijital Denge Sözleşmesi</h4>
-                        <p class="text-xs sm:text-sm text-cocoa mt-1.5">Yasaklar yerine ortak sınırlar: Ailenize özel doldurulabilir ve yazdırılabilir dijital sözleşme.</p>
+                    <button onclick="goToPage(3)" class="text-left bg-cream hover:bg-sand/60 border border-borderSand hover:border-sage rounded-2xl p-4 transition cursor-pointer">
+                        <span class="text-xs font-extrabold uppercase text-sageDark">Sayfa 3</span>
+                        <h4 class="font-serif font-bold text-base text-espresso mt-1">Dijital Çağda Aile Olmak</h4>
+                        <p class="text-xs sm:text-sm text-muted mt-1">Pratik öneriler ve kaydedilebilir Aile İçi Dijital Denge Sözleşmesi.</p>
                     </button>
-                    <button onclick="goToPage(4)" class="text-left bg-white hover:bg-sand/50 border border-sandDark rounded-2xl p-5 transition group cursor-pointer shadow-sm">
-                        <span class="text-xs font-bold text-honey uppercase tracking-wider">Sayfa 4</span>
-                        <h4 class="font-serif text-lg font-bold text-espresso mt-1 group-hover:text-terracotta transition">Evde Birlikte Aktiviteler</h4>
-                        <p class="text-xs sm:text-sm text-cocoa mt-1.5">Ortaokul çağına uygun 6 özgün aktivite, 7 Günlük Meydan Okuma ve rastgele Sohbet Kartları.</p>
+                    <button onclick="goToPage(4)" class="text-left bg-cream hover:bg-sand/60 border border-borderSand hover:border-ochre rounded-2xl p-4 transition cursor-pointer">
+                        <span class="text-xs font-extrabold uppercase text-[#9A6320]">Sayfa 4</span>
+                        <h4 class="font-serif font-bold text-base text-espresso mt-1">Evde Uygulamalar</h4>
+                        <p class="text-xs sm:text-sm text-muted mt-1">6 aile-çocuk aktivitesi, 7 Günlük Meydan Okuma ve Sohbet Kartları.</p>
                     </button>
-                    <button onclick="goToPage(5)" class="text-left bg-white hover:bg-sand/50 border border-sandDark rounded-2xl p-5 transition group cursor-pointer shadow-sm">
-                        <span class="text-xs font-bold text-terracotta uppercase tracking-wider">Sayfa 5</span>
-                        <h4 class="font-serif text-lg font-bold text-espresso mt-1 group-hover:text-terracotta transition">Kültür, Sanat & Keşif</h4>
-                        <p class="text-xs sm:text-sm text-cocoa mt-1.5">Ailece izlenecek filmler, okunacak kitaplar ve her biri için özel "Birlikte Konuşalım" soruları.</p>
+                    <button onclick="goToPage(5)" class="text-left bg-cream hover:bg-sand/60 border border-borderSand hover:border-sage rounded-2xl p-4 transition cursor-pointer">
+                        <span class="text-xs font-extrabold uppercase text-sageDark">Sayfa 5</span>
+                        <h4 class="font-serif font-bold text-base text-espresso mt-1">Kültür, Sanat &amp; Keşif</h4>
+                        <p class="text-xs sm:text-sm text-muted mt-1">3 film ve 3 kitap önerisi ile her biri için “Birlikte Konuşalım” soruları.</p>
                     </button>
-                    <button onclick="goToPage(6)" class="text-left bg-white hover:bg-sand/50 border border-sandDark rounded-2xl p-5 transition group cursor-pointer shadow-sm sm:col-span-2 lg:col-span-2">
-                        <span class="text-xs font-bold text-sage uppercase tracking-wider">Sayfa 6</span>
-                        <h4 class="font-serif text-lg font-bold text-espresso mt-1 group-hover:text-sage transition">Aile İletişim Termometresi & Kapanış</h4>
-                        <p class="text-xs sm:text-sm text-cocoa mt-1.5">6 soruluk eğlenceli öz-değerlendirme testi ile evinizin iletişim sıcaklığını ölçün ve gelecek sayı için konu önerin.</p>
+                    <button onclick="goToPage(6)" class="text-left bg-cream hover:bg-sand/60 border border-borderSand hover:border-terracotta rounded-2xl p-4 transition cursor-pointer sm:col-span-2">
+                        <span class="text-xs font-extrabold uppercase text-terracotta">Sayfa 6</span>
+                        <h4 class="font-serif font-bold text-base text-espresso mt-1">Aile İletişim Termometresi &amp; Kapanış</h4>
+                        <p class="text-xs sm:text-sm text-muted mt-1">6 soruluk öz-değerlendirme testi ve kapanış mesajı.</p>
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- SAYFA 2: BAĞ KURAN İLETİŞİM & SORU DÖNÜŞÜM TABLOSU -->
-        <!-- ===================================================================== -->
+        <!-- ========================================================= -->
+        <!-- SAYFA 2: BAĞ KURAN İLETİŞİM -->
+        <!-- ========================================================= -->
         <section id="page-2" class="page-section">
             <div class="mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Sayfa 2 • Dosya Konusu</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Bağ Kuran İletişim</h2>
-                <p class="text-cocoa mt-2 text-sm sm:text-base leading-relaxed">
-                    Ortaokul çağındaki bir gençle iletişim kurarken en büyük engel çoğu zaman niyetimiz değil, <strong>soru sorma biçimimizdir</strong>. Sorgulayıcı veya tek kelimelik ("İyi", "Yok", "Bilmem") cevaplara yol açan sorular yerine; merak eden, yargılamayan ve duyguları aynalayan sorular gönül köprüsünü açar.
+                <span class="inline-block bg-terracottaSoft text-terracottaDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                    Dosya Konusu • Sayfa 2
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Bağ Kuran İletişim: Soru Dönüşüm Kartları</h2>
+                <p class="text-sm sm:text-base text-muted mt-2">
+                    Ortaokul çağındaki çocuklar sorgulandıklarını hissettiklerinde kısa yanıtlarla kapanabilirler. Aşağıdaki kartların üzerine <strong>tıklayarak</strong> alışıldık soruları sohbet açan ifadelere dönüştürün.
                 </p>
             </div>
 
-            <!-- Kontrol Çubuğu -->
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-sand/70 border border-sandDark rounded-2xl p-4 mb-6">
-                <p class="text-xs sm:text-sm font-medium text-espresso flex items-center gap-2">
-                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-terracotta text-white text-xs font-bold">?</span>
-                    Klasik soruları bağ kuran alternatiflere dönüştürmek için kartlara tıklayın.
-                </p>
-                <button id="toggleAllQuestionsBtn" onclick="toggleAllQuestions()" class="bg-white hover:bg-terracotta hover:text-white text-espresso border border-sandDark px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
-                    Tümünü Dönüştür
-                </button>
-            </div>
-
-            <!-- Etkileşimli Soru Dönüşüm Kartları -->
-            <div id="questionCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <!-- JS ile doldurulacak -->
-            </div>
+            <!-- 6 Etkileşimli Soru Dönüşüm Kartı -->
+            <div id="transformGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
 
             <!-- Bunu Biliyor muydunuz? -->
-            <div class="bg-sageLight border border-sage/30 rounded-3xl p-6 flex flex-col sm:flex-row gap-4 items-start">
-                <div class="w-12 h-12 shrink-0 rounded-2xl bg-sage text-white flex items-center justify-center">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                </div>
-                <div>
-                    <h3 class="font-serif text-lg font-bold text-espresso">Bunu Biliyor muydunuz?</h3>
-                    <p class="text-sm text-cocoa mt-1 leading-relaxed">
-                        Eğitim ve psikoloji araştırmaları, haftada en az 4-5 kez <strong>ekransız ve yargısız bir ortamda birlikte akşam yemeği yiyen</strong> ortaokul öğrencilerinin; akademik özgüvenlerinin daha yüksek, stresle başa çıkma becerilerinin daha güçlü ve riskli davranışlara karşı daha dirençli olduğunu göstermektedir.
-                    </p>
-                </div>
+            <div class="bg-ochreSoft border-l-4 border-ochre rounded-2xl p-5 sm:p-6">
+                <h3 class="font-serif font-bold text-lg text-[#8A5416] mb-1.5">Bunu Biliyor muydunuz?</h3>
+                <p class="text-sm sm:text-base text-espresso leading-relaxed">
+                    Gelişim psikolojisi araştırmaları, ergenliğe adım atan çocuklarla kurulan sohbetlerde <strong>ilk 3 dakika boyunca tavsiye vermeden yalnızca dinlemenin</strong>, çocuğun ebeveynine duyduğu güveni ve paylaşım isteğini belirgin biçimde artırdığını göstermektedir. Bazen tek bir <em>“Bunu yaşamak seni zorlamış olmalı, biraz daha anlatmak ister misin?”</em> cümlesi, uzun öğütlerden çok daha etkilidir.
+                </p>
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- SAYFA 3: DİJİTAL ÇAĞDA AİLE OLMAK & DİJİTAL DENGE SÖZLEŞMESİ -->
-        <!-- ===================================================================== -->
+        <!-- ========================================================= -->
+        <!-- SAYFA 3: DİJİTAL ÇAĞDA AİLE OLMAK -->
+        <!-- ========================================================= -->
         <section id="page-3" class="page-section">
             <div class="mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-sage">Sayfa 3 • Dijital Rehberlik</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Dijital Çağda Aile Olmak</h2>
-                <p class="text-cocoa mt-2 text-sm sm:text-base leading-relaxed">
-                    Ekran kullanımını katı yasaklarla değil, <strong>ortak sınırlar ve ebeveyn rol modelliğiyle</strong> yönetmek, ortaokul çağındaki öğrencinin öz-denetim (kendi kendini yönetme) becerisini geliştirir.
+                <span class="inline-block bg-sageSoft text-sageDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                    Dijital Denge • Sayfa 3
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Dijital Çağda Aile Olmak</h2>
+                <p class="text-sm sm:text-base text-muted mt-2">
+                    Teknolojiyi tamamen yasaklamak yerine ailece sağlıklı sınırlar koymak, hem çatışmayı azaltır hem de çocuğumuza öz-denetim becerisi kazandırır.
                 </p>
             </div>
 
-            <!-- 4 Temel İlke -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                <div class="bg-white border border-sandDark rounded-2xl p-5 shadow-sm">
-                    <span class="inline-block text-xs font-bold text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-lg mb-2">1. Rol Modellik</span>
-                    <h3 class="font-bold text-espresso text-base">Önce Biz Ekranı Bırakalım</h3>
-                    <p class="text-xs sm:text-sm text-cocoa mt-1">Çocuklar söylediklerimizi değil, yaptıklarımızı taklit eder. Akşam saatlerinde telefonumuzu kenara koymak en güçlü kuraldır.</p>
+            <!-- 3 Pratik Öneri Kartı -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white border border-borderSand rounded-2xl p-5 shadow-sm">
+                    <h3 class="font-serif font-bold text-base text-terracottaDark mb-1.5">1. Yasak Değil, İş Birliği</h3>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        Kuralları tek taraflı koymak yerine çocuğunuzun fikrini alarak birlikte belirleyin. Kendi karar sürecinde yer aldığı kurala uyması çok daha kolaydır.
+                    </p>
                 </div>
-                <div class="bg-white border border-sandDark rounded-2xl p-5 shadow-sm">
-                    <span class="inline-block text-xs font-bold text-sage bg-sageLight px-2.5 py-1 rounded-lg mb-2">2. Ortak Karar</span>
-                    <h3 class="font-bold text-espresso text-base">Kuralları Birlikte Belirleyin</h3>
-                    <p class="text-xs sm:text-sm text-cocoa mt-1">Sadece dayatılan kurallar direnç doğurur; birlikte konuşularak oluşturulan kurallar ise sorumluluk bilinci kazandırır.</p>
+                <div class="bg-white border border-borderSand rounded-2xl p-5 shadow-sm">
+                    <h3 class="font-serif font-bold text-base text-terracottaDark mb-1.5">2. Önce Rol Model Olmak</h3>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        Çocuklar söylediklerimizden çok yaptıklarımızı örnek alır. Yemek masasında veya sohbet ederken bizim de telefonumuzu kenara bırakmamız en güçlü mesajdır.
+                    </p>
                 </div>
-                <div class="bg-white border border-sandDark rounded-2xl p-5 shadow-sm">
-                    <span class="inline-block text-xs font-bold text-honey bg-honeyLight px-2.5 py-1 rounded-lg mb-2">3. Alternatif Sunma</span>
-                    <h3 class="font-bold text-espresso text-base">Boşluğu Birlikte Doldurun</h3>
-                    <p class="text-xs sm:text-sm text-cocoa mt-1">"Telefonu bırak" demek yerine, "Hadi birlikte 15 dakika mangala oynayalım" demek ekran geçişini kolaylaştırır.</p>
-                </div>
-                <div class="bg-white border border-sandDark rounded-2xl p-5 shadow-sm">
-                    <span class="inline-block text-xs font-bold text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-lg mb-2">4. Güvenli Liman</span>
-                    <h3 class="font-bold text-espresso text-base">Dijital Güvenlikte Yargısız Dinleme</h3>
-                    <p class="text-xs sm:text-sm text-cocoa mt-1">Çocuğunuz internette rahatsız edici bir durumla karşılaştığında telefonunun alınacağından korkmadan size gelebilmelidir.</p>
+                <div class="bg-white border border-borderSand rounded-2xl p-5 shadow-sm">
+                    <h3 class="font-serif font-bold text-base text-terracottaDark mb-1.5">3. Ekran Dışı Alternatifler</h3>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        “Telefonu bırak” demek yerine, yerine ne koyabileceğimizi teklif etmek (kutu oyunu, kısa bir yürüyüş, birlikte mutfağa girmek) geçişi yumuşatır.
+                    </p>
                 </div>
             </div>
 
-            <!-- Etkileşimli Dijital Denge Sözleşmesi -->
-            <div class="bg-white border-2 border-dashed border-terracotta/40 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <!-- Doldurulabilir Aile İçi Dijital Denge Sözleşmesi -->
+            <div class="bg-[#FFFDF9] border-2 border-dashed border-terracotta rounded-3xl p-6 sm:p-8 shadow-sm">
                 <div class="text-center mb-6">
-                    <span class="inline-block bg-honeyLight text-espresso px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2">Buzdolabına Asılabilir</span>
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Aile İçi Dijital Denge Sözleşmesi</h3>
-                    <p class="text-xs sm:text-sm text-cocoa mt-1">Aşağıdaki alanları ailenizle birlikte doldurun, onaylayın ve isterseniz yazdırın.</p>
+                    <span class="inline-block bg-ochreSoft text-[#9A6320] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                        Doldurulabilir &amp; Kaydedilebilir
+                    </span>
+                    <h3 class="font-serif text-2xl font-bold text-terracottaDark">Aile İçi Dijital Denge Sözleşmesi</h3>
+                    <p class="text-xs sm:text-sm text-muted mt-1">Ailemizdeki hem yetişkinler hem de çocuklar için geçerli ortak kararlarımız</p>
                 </div>
 
-                <!-- Aile Adı -->
-                <div class="mb-5">
-                    <label for="familyNameInput" class="block text-xs font-bold uppercase tracking-wider text-cocoa mb-1.5">Aile Adı</label>
-                    <input type="text" id="familyNameInput" placeholder="Örn: Yılmaz Ailesi" class="w-full sm:w-80 bg-cream border border-sandDark rounded-xl px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta">
-                </div>
-
-                <!-- Seçilebilir Kurallar -->
-                <div class="mb-5">
-                    <p class="text-xs font-bold uppercase tracking-wider text-cocoa mb-2.5">Ortak Kararlarımız (İşaretleyiniz)</p>
-                    <div id="contractRulesList" class="space-y-2.5">
-                        <label class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 hover:bg-sand/50 cursor-pointer transition">
-                            <input type="checkbox" checked class="mt-1 w-4 h-4 accent-terracotta rounded cursor-pointer">
-                            <span class="text-sm text-espresso">Akşam yemeğinde tüm telefonlar sessizde ve başka bir odada durur.</span>
-                        </label>
-                        <label class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 hover:bg-sand/50 cursor-pointer transition">
-                            <input type="checkbox" checked class="mt-1 w-4 h-4 accent-terracotta rounded cursor-pointer">
-                            <span class="text-sm text-espresso">Uyumadan en az 1 saat önce tüm ekranlar (telefon, tablet, TV) kapatılır.</span>
-                        </label>
-                        <label class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 hover:bg-sand/50 cursor-pointer transition">
-                            <input type="checkbox" checked class="mt-1 w-4 h-4 accent-terracotta rounded cursor-pointer">
-                            <span class="text-sm text-espresso">Hafta sonu ailece en az 2 saat ekransız ortak bir etkinlik yapılır.</span>
-                        </label>
-                        <label class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 hover:bg-sand/50 cursor-pointer transition">
-                            <input type="checkbox" checked class="mt-1 w-4 h-4 accent-terracotta rounded cursor-pointer">
-                            <span class="text-sm text-espresso">İnternette karşılaşılan rahatsız edici bir durum yargılanmadan aileyle paylaşılır.</span>
-                        </label>
-                        <label class="flex items-start gap-3 p-3 rounded-xl bg-cream/70 hover:bg-sand/50 cursor-pointer transition">
-                            <input type="checkbox" class="mt-1 w-4 h-4 accent-terracotta rounded cursor-pointer">
-                            <span class="text-sm text-espresso">Ders çalışma saatlerinde telefon çalışma odasının dışında tutulur.</span>
-                        </label>
+                <!-- Aile Adı ve Tarih -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label for="familyName" class="block text-xs font-extrabold uppercase text-muted mb-1">Ailemizin Adı</label>
+                        <input id="familyName" type="text" placeholder="Örn: Yılmaz Ailesi" oninput="saveContract()"
+                               class="w-full bg-white border border-borderSand rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta">
+                    </div>
+                    <div>
+                        <label for="contractDate" class="block text-xs font-extrabold uppercase text-muted mb-1">Tarih</label>
+                        <input id="contractDate" type="date" oninput="saveContract()"
+                               class="w-full bg-white border border-borderSand rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta">
                     </div>
                 </div>
 
-                <!-- Özel Kural Ekleme -->
-                <div class="mb-6 no-print">
-                    <label for="customRuleInput" class="block text-xs font-bold uppercase tracking-wider text-cocoa mb-1.5">Ailemize Özel Kural Ekle</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="customRuleInput" placeholder="Kendi ortak kuralınızı yazın..." class="flex-1 bg-cream border border-sandDark rounded-xl px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta">
-                        <button onclick="addCustomRule()" class="bg-sage hover:bg-sage/90 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer shrink-0">+ Ekle</button>
-                    </div>
+                <!-- Kurallar Listesi -->
+                <ul id="contractRules" class="space-y-2.5 mb-5"></ul>
+
+                <!-- Yeni Kural Ekleme -->
+                <div class="flex flex-col sm:flex-row gap-2 mb-6 no-print">
+                    <input id="customRuleInput" type="text" placeholder="Ailenize özel yeni bir kural ekleyin..."
+                           class="flex-1 bg-white border border-borderSand rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-sage">
+                    <button onclick="addCustomRule()" class="bg-sage hover:bg-sageDark text-white font-bold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0">
+                        + Kural Ekle
+                    </button>
                 </div>
 
                 <!-- İmza Alanları -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 pt-4 border-t border-sandDark">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label for="parentSign" class="block text-xs font-bold uppercase tracking-wider text-cocoa mb-1">Ebeveyn İsim / İmza</label>
-                        <input type="text" id="parentSign" placeholder="Ad Soyad" class="w-full bg-cream border border-sandDark rounded-xl px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta">
+                        <label for="parentSign" class="block text-xs font-extrabold uppercase text-muted mb-1">Ebeveyn İmza / Adı</label>
+                        <input id="parentSign" type="text" placeholder="Ad Soyad" oninput="saveContract()"
+                               class="w-full bg-white border border-borderSand rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta">
                     </div>
                     <div>
-                        <label for="studentSign" class="block text-xs font-bold uppercase tracking-wider text-cocoa mb-1">Öğrenci İsim / İmza</label>
-                        <input type="text" id="studentSign" placeholder="Ad Soyad" class="w-full bg-cream border border-sandDark rounded-xl px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta">
+                        <label for="childSign" class="block text-xs font-extrabold uppercase text-muted mb-1">Çocuğumuzun İmza / Adı</label>
+                        <input id="childSign" type="text" placeholder="Ad Soyad" oninput="saveContract()"
+                               class="w-full bg-white border border-borderSand rounded-xl px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta">
                     </div>
                 </div>
 
-                <!-- Onay ve Yazdır Butonları -->
-                <div class="flex flex-wrap items-center justify-center gap-3 no-print">
-                    <button onclick="approveContract()" class="bg-terracotta hover:bg-terracottaDark text-white px-6 py-3 rounded-xl text-sm font-bold shadow-sm transition cursor-pointer">
-                        Sözleşmeyi Onayla
+                <!-- Kayıt Durumu ve Yazdır -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-borderSand no-print">
+                    <span class="text-xs sm:text-sm font-bold text-sageDark">
+                        ✓ İşaretleriniz ve yazdıklarınız bu cihazda otomatik kaydedilir.
+                    </span>
+                    <button onclick="window.print()" class="bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer">
+                        Sözleşmeyi Yazdır / PDF Kaydet
                     </button>
-                    <button onclick="window.print()" class="bg-sand hover:bg-sandDark text-espresso px-5 py-3 rounded-xl text-sm font-semibold transition cursor-pointer">
-                        Yazdır / PDF Kaydet
-                    </button>
-                </div>
-
-                <!-- Onay Mesajı -->
-                <div id="contractSuccessMsg" class="hidden mt-5 bg-sageLight border border-sage/40 text-espresso rounded-2xl p-4 text-center card-pop">
-                    <p class="font-bold text-sage text-base">Harika! Aile İçi Dijital Denge Sözleşmeniz Onaylandı.</p>
-                    <p id="contractSuccessDetail" class="text-xs sm:text-sm text-cocoa mt-1"></p>
                 </div>
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- SAYFA 4: EVDE BİRLİKTE (AKTİVİTELER, 7 GÜNLÜK MEYDAN OKUMA, SOHBET KARTLARI) -->
-        <!-- ===================================================================== -->
+        <!-- ========================================================= -->
+        <!-- SAYFA 4: EVDE UYGULAMALAR -->
+        <!-- ========================================================= -->
         <section id="page-4" class="page-section">
             <div class="mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-honey">Sayfa 4 • Etkileşimli Köşe</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Evde Birlikte: Paylaştıkça Büyüyen Bağlar</h2>
-                <p class="text-cocoa mt-2 text-sm sm:text-base">
-                    Ortaokul çocuklarının "çocukça" bulmayacağı, aksine keyifle liderlik edebileceği evde aile-çocuk aktiviteleri ve etkileşimli uygulamalar.
+                <span class="inline-block bg-ochreSoft text-[#9A6320] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                    Etkileşimli Köşe • Sayfa 4
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Evde Birlikte Zaman: Aktiviteler, Meydan Okuma &amp; Sohbet</h2>
+                <p class="text-sm sm:text-base text-muted mt-2">
+                    Ekranları kısa süreliğine kapatıp evin içinde sıcak anılar biriktirebileceğiniz pratik fikirler.
                 </p>
             </div>
 
-            <!-- BÖLÜM A: EVDE AİLE-ÇOCUK AKTİVİTELERİ -->
-            <div class="mb-10">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <h3 class="font-serif text-2xl font-bold text-espresso">Evde Yapılabilecek 6 Özgün Aktivite</h3>
-                    <!-- Kategori Filtreleri -->
-                    <div id="activityFilters" class="flex flex-wrap gap-1.5 no-print">
-                        <button onclick="filterActivities('tumu')" data-cat="tumu" class="act-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Tümü</button>
-                        <button onclick="filterActivities('mutfak')" data-cat="mutfak" class="act-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Mutfakta</button>
-                        <button onclick="filterActivities('sohbet')" data-cat="sohbet" class="act-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Sohbet & Oyun</button>
-                        <button onclick="filterActivities('uretim')" data-cat="uretim" class="act-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Üretim & Keşif</button>
-                    </div>
+            <!-- 6 Evde Aile-Çocuk Aktivitesi -->
+            <div class="bg-white border border-borderSand rounded-2xl p-6 sm:p-7 shadow-sm mb-6">
+                <h3 class="font-serif text-xl font-bold text-espresso mb-1">Evde Aile-Çocuk Aktiviteleri</h3>
+                <p class="text-xs sm:text-sm text-muted mb-4">İlgi alanınıza göre kategori seçin ve bu hafta sonu birini mutlaka deneyin:</p>
+
+                <div class="flex flex-wrap gap-2 mb-5 no-print">
+                    <button onclick="filterActivities('hepsi', this)" class="act-filter px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-sage text-white border border-sage">Tümü</button>
+                    <button onclick="filterActivities('mutfak', this)" class="act-filter px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-cream text-muted border border-borderSand hover:border-sage">Mutfak &amp; Sohbet</button>
+                    <button onclick="filterActivities('oyun', this)" class="act-filter px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-cream text-muted border border-borderSand hover:border-sage">Oyun &amp; Hareket</button>
+                    <button onclick="filterActivities('yaratici', this)" class="act-filter px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-cream text-muted border border-borderSand hover:border-sage">Yaratıcı &amp; Anı</button>
                 </div>
 
-                <div id="activitiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- JS ile doldurulacak -->
+                <div id="activityGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- 7 Günlük Aile Bağ Kurma Meydan Okuması -->
+            <div class="bg-white border border-borderSand rounded-2xl p-6 sm:p-7 shadow-sm mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <h3 class="font-serif text-xl font-bold text-espresso">7 Günlük Aile Bağ Kurma Meydan Okuması</h3>
+                    <span id="challengeCounter" class="bg-sageSoft text-sageDark text-xs font-extrabold px-3 py-1 rounded-full">0 / 7 Tamamlandı</span>
+                </div>
+                <p class="text-xs sm:text-sm text-muted mb-4">Her gün yalnızca 15 dakika ayırarak kutucukları işaretleyin. İşaretleriniz cihazınızda saklanır.</p>
+
+                <div class="w-full h-3.5 bg-sand rounded-full overflow-hidden mb-5">
+                    <div id="challengeProgress" class="h-full bg-gradient-to-r from-terracotta to-sage transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <div id="challengeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+                <div id="challengeCongrats" class="hidden mt-4 p-4 rounded-xl bg-ochreSoft text-[#8A5416] text-sm font-bold text-center">
+                    Harikasınız! 7 günlük bağ kurma yolculuğunu tamamladınız. Birlikte küçük bir kutlama yapmayı unutmayın!
                 </div>
             </div>
 
-            <!-- BÖLÜM B: 7 GÜNLÜK AİLE BAĞ KURMA MEYDAN OKUMASI -->
-            <div class="bg-white border border-sandDark rounded-3xl p-6 sm:p-8 shadow-sm mb-10">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-sage">Günde Sadece 15 Dakika</span>
-                        <h3 class="font-serif text-2xl font-bold text-espresso">7 Günlük Aile Bağ Kurma Meydan Okuması</h3>
-                    </div>
-                    <div class="text-right">
-                        <span id="challengePercent" class="text-2xl font-bold text-terracotta">%0</span>
-                        <span class="block text-xs text-cocoa">Tamamlandı</span>
-                    </div>
-                </div>
-
-                <!-- İlerleme Çubuğu -->
-                <div class="w-full h-3 bg-sand rounded-full overflow-hidden mb-6">
-                    <div id="challengeProgressBar" class="h-full bg-gradient-to-r from-honey to-terracotta transition-all duration-500 rounded-full" style="width: 0%"></div>
-                </div>
-
-                <!-- 7 Günlük Liste -->
-                <div id="challengeList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <!-- JS ile doldurulacak -->
-                </div>
-
-                <!-- 7/7 Tebrik Mesajı -->
-                <div id="challengeCongrats" class="hidden mt-5 bg-honeyLight border border-honey/40 rounded-2xl p-4 text-center card-pop">
-                    <p class="font-serif text-lg font-bold text-espresso">Tebrikler! 7 Günlük Bağ Kurma Meydan Okumasını Tamamladınız!</p>
-                    <p class="text-xs sm:text-sm text-cocoa mt-1">Birlikte geçirdiğiniz bu nitelikli dakikalar çocuğunuzun hafızasında ömür boyu kalacak.</p>
-                </div>
-            </div>
-
-            <!-- BÖLÜM C: AKŞAM YEMEĞİ SOHBET KARTLARI -->
-            <div class="bg-gradient-to-br from-espresso to-[#4D3D37] text-cream rounded-3xl p-6 sm:p-9 shadow-md text-center">
-                <span class="inline-block bg-terracotta/90 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">Etkileşimli Oyun</span>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Akşam Yemeği Sohbet Kartları</h3>
-                <p class="text-xs sm:text-sm text-sandDark max-w-lg mx-auto mb-6">
-                    Sofrada herkesin telefonunu kenara koyup sırayla yanıtlayacağı eğlenceli ve derin sorular için butona dokunun.
-                </p>
-
-                <div id="chatCardBox" class="bg-cream text-espresso rounded-2xl p-6 sm:p-8 max-w-xl mx-auto mb-6 shadow-inner min-h-[130px] flex flex-col items-center justify-center">
-                    <span id="chatCardNumber" class="text-xs font-bold text-terracotta uppercase tracking-wider mb-2">Kart #1 / 10</span>
-                    <p id="chatCardText" class="font-serif text-lg sm:text-xl font-semibold leading-snug">
-                        "Bugün bir süper gücün olsaydı hangisini seçerdin ve okulda arkadaşların için nasıl kullanırdın?"
-                    </p>
-                </div>
-
-                <button onclick="drawChatCard()" class="bg-honey hover:bg-terracotta text-espresso hover:text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-sm cursor-pointer no-print">
-                    Yeni Kart Çek
+            <!-- Akşam Yemeği Sohbet Kartları -->
+            <div class="bg-gradient-to-br from-ochreSoft to-terracottaSoft border border-borderSand rounded-3xl p-6 sm:p-8 text-center shadow-sm">
+                <span class="inline-block bg-white/80 text-terracottaDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                    Akşam Yemeği Sohbet Kartları
+                </span>
+                <h3 class="font-serif text-2xl font-bold text-espresso">Bir Kart Çek, Sohbeti Başlat</h3>
+                <div id="chatQuestionText" class="font-serif text-lg sm:text-xl font-semibold text-espresso max-w-2xl mx-auto my-5 min-h-[72px] flex items-center justify-center bg-white/75 rounded-2xl p-5 border border-borderSand"></div>
+                <button onclick="nextChatCard()" class="bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm px-6 py-3 rounded-xl transition cursor-pointer no-print">
+                    Yeni Soru Çek
                 </button>
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- SAYFA 5: KÜLTÜR, SANAT & KEŞİF KÖŞESİ -->
-        <!-- ===================================================================== -->
+        <!-- ========================================================= -->
+        <!-- SAYFA 5: KÜLTÜR, SANAT & KEŞİF -->
+        <!-- ========================================================= -->
         <section id="page-5" class="page-section">
             <div class="mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Sayfa 5 • Kültür, Sanat & Keşif</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Birlikte İzle, Oku ve Konuş</h2>
-                <p class="text-cocoa mt-2 text-sm sm:text-base">
-                    Bir filmi birlikte izlemek veya aynı kitabı konuşmak, çocuğunuza doğrudan öğüt vermeden değerler kazandırmanın en doğal yoludur. Her önerinin altındaki <strong>"Birlikte Konuşalım"</strong> butonuna tıklayarak sohbet başlatıcı soruyu görebilirsiniz.
+                <span class="inline-block bg-sageSoft text-sageDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                    Kültür, Sanat &amp; Keşif • Sayfa 5
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Birlikte İzle, Birlikte Oku, Birlikte Konuş</h2>
+                <p class="text-sm sm:text-base text-muted mt-2">
+                    Ortaokul çağına uygun seçkin film ve kitap önerileri. Her önerinin altındaki <strong>“Birlikte Konuşalım”</strong> butonuna tıklayarak sohbet sorusunu açabilirsiniz.
                 </p>
             </div>
 
-            <!-- Filmler -->
-            <h3 class="font-serif text-2xl font-bold text-espresso mb-4 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-                Ailece İzlenebilecek 3 Nitelikli Film
-            </h3>
-            <div id="moviesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-                <!-- JS ile doldurulacak -->
+            <!-- 3 Film Önerisi -->
+            <div class="bg-white border border-borderSand rounded-2xl p-6 sm:p-7 shadow-sm mb-6">
+                <h3 class="font-serif text-xl font-bold text-espresso mb-4">Ailece İzlenebilecek Filmler</h3>
+                <div id="movieGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
             </div>
 
-            <!-- Kitaplar -->
-            <h3 class="font-serif text-2xl font-bold text-espresso mb-4 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-sage"></span>
-                Ortak ve Paralel Okuma Önerileri
-            </h3>
-            <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- JS ile doldurulacak -->
+            <!-- 3 Kitap Önerisi -->
+            <div class="bg-white border border-borderSand rounded-2xl p-6 sm:p-7 shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-espresso mb-4">Ebeveynler ve Aileler İçin Kitap Önerileri</h3>
+                <div id="bookGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
             </div>
         </section>
 
-        <!-- ===================================================================== -->
-        <!-- SAYFA 6: AİLE İLETİŞİM TERMOMETRESİ & KAPANIŞ -->
-        <!-- ===================================================================== -->
+        <!-- ========================================================= -->
+        <!-- SAYFA 6: İLETİŞİM TERMOMETRESİ & KAPANIŞ -->
+        <!-- ========================================================= -->
         <section id="page-6" class="page-section">
             <div class="mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-sage">Sayfa 6 • Öz-Değerlendirme & Kapanış</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Aile İletişim Termometresi</h2>
-                <p class="text-cocoa mt-2 text-sm sm:text-base">
-                    Bu mini test yargılamak için değil, evinizdeki iletişim iklimini fark etmeniz için hazırlandı. Aşağıdaki 6 ifadeyi kendinize en yakın seçenekle işaretleyin.
+                <span class="inline-block bg-terracottaSoft text-terracottaDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                    Mini Öz-Değerlendirme • Sayfa 6
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">Aile İletişim Termometresi</h2>
+                <p class="text-sm sm:text-base text-muted mt-2">
+                    Yargılayıcı değil, farkındalık kazandırıcı mini bir ölçüm! Aşağıdaki 6 ifadeyi ailenizin son bir ayını düşünerek yanıtlayın.
                 </p>
             </div>
 
-            <!-- Test Kartı -->
-            <div class="bg-white border border-sandDark rounded-3xl p-6 sm:p-8 shadow-sm mb-8">
-                <div id="quizContainer" class="space-y-5">
-                    <!-- JS ile doldurulacak -->
-                </div>
+            <!-- 6 Soruluk Test -->
+            <div class="bg-white border border-borderSand rounded-2xl p-6 sm:p-7 shadow-sm mb-6">
+                <div id="quizContainer" class="space-y-3.5"></div>
 
-                <div class="mt-7 text-center no-print">
-                    <button onclick="calculateThermometer()" class="bg-terracotta hover:bg-terracottaDark text-white font-bold px-8 py-3.5 rounded-xl text-sm sm:text-base shadow-sm transition cursor-pointer">
-                        Termometre Sonucunu Gör
+                <div class="mt-6 no-print">
+                    <button onclick="calculateThermometer()" class="bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm sm:text-base px-6 py-3 rounded-xl transition cursor-pointer">
+                        İletişim Sıcaklığımızı Ölç
                     </button>
-                    <p id="quizErrorMsg" class="hidden text-terracotta text-xs sm:text-sm font-semibold mt-3">Lütfen sonucu görmek için tüm soruları işaretleyin.</p>
                 </div>
 
-                <!-- Sonuç Alanı -->
-                <div id="thermometerResult" class="hidden mt-8 pt-6 border-t border-sandDark card-pop">
-                    <div class="max-w-xl mx-auto text-center">
-                        <span id="thermoBadge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2"></span>
-                        <h3 id="thermoTitle" class="font-serif text-2xl font-bold text-espresso mb-3"></h3>
-                        
-                        <!-- Görsel Termometre Çubuğu -->
-                        <div class="w-full h-5 bg-sand rounded-full overflow-hidden p-1 mb-4">
-                            <div id="thermoBar" class="h-full rounded-full transition-all duration-700" style="width: 0%"></div>
-                        </div>
-                        
-                        <p id="thermoDesc" class="text-sm sm:text-base text-cocoa leading-relaxed"></p>
-                    </div>
-                </div>
+                <div id="quizResult" class="hidden mt-5 p-5 rounded-2xl border text-sm sm:text-base leading-relaxed"></div>
             </div>
 
-            <!-- Günün / Ayın Sözü -->
-            <div class="bg-sand/70 border border-sandDark rounded-3xl p-7 text-center mb-8">
-                <svg class="w-8 h-8 text-terracotta/50 mx-auto mb-2" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                <p class="font-serif text-xl sm:text-2xl italic text-espresso max-w-2xl mx-auto leading-relaxed">
-                    "Çocuklarımıza bırakabileceğimiz en kalıcı miras; kusursuz bir hayat değil, her koşulda anlaşıldıklarını hissettikleri sıcak bir yuvadır."
-                </p>
-            </div>
-
-            <!-- Gelecek Sayı Geri Bildirim Alanı -->
-            <div class="bg-white border border-sandDark rounded-3xl p-6 sm:p-8 shadow-sm mb-8 no-print">
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso mb-2">Gelecek Sayıda Hangi Konuyu İşleyelim?</h3>
-                <p class="text-xs sm:text-sm text-cocoa mb-4">İlgilendiğiniz konu başlıklarını seçip bize iletebilirsiniz:</p>
-                
-                <div id="feedbackTags" class="flex flex-wrap gap-2 mb-5">
-                    <button onclick="toggleFeedbackTag(this)" class="fb-tag px-4 py-2 rounded-xl border border-sandDark bg-cream text-espresso text-xs sm:text-sm font-medium transition cursor-pointer">Sınav Kaygısı ile Baş Etme</button>
-                    <button onclick="toggleFeedbackTag(this)" class="fb-tag px-4 py-2 rounded-xl border border-sandDark bg-cream text-espresso text-xs sm:text-sm font-medium transition cursor-pointer">Akran İlişkileri ve Zorbalık</button>
-                    <button onclick="toggleFeedbackTag(this)" class="fb-tag px-4 py-2 rounded-xl border border-sandDark bg-cream text-espresso text-xs sm:text-sm font-medium transition cursor-pointer">Verimli Ders Çalışma</button>
-                    <button onclick="toggleFeedbackTag(this)" class="fb-tag px-4 py-2 rounded-xl border border-sandDark bg-cream text-espresso text-xs sm:text-sm font-medium transition cursor-pointer">Ergenlikte Sağlıklı Sınırlar</button>
-                    <button onclick="toggleFeedbackTag(this)" class="fb-tag px-4 py-2 rounded-xl border border-sandDark bg-cream text-espresso text-xs sm:text-sm font-medium transition cursor-pointer">Özgüven ve Sorumluluk</button>
-                </div>
-
-                <button onclick="submitFeedback()" class="bg-sage hover:bg-sage/90 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition cursor-pointer">
-                    Önerimi Gönder
-                </button>
-                <p id="feedbackThanks" class="hidden mt-3 text-sm font-semibold text-sage card-pop">
-                    Katılımınız için teşekkür ederiz! Öneriniz PDR Birimimiz tarafından not edildi.
-                </p>
-            </div>
-
-            <!-- Kurumsal Kapanış İmzası -->
-            <div class="text-center py-4 border-t border-sandDark">
-                <p class="font-serif font-bold text-espresso text-base">Gülen Muharrem Pakoğlu Ortaokulu</p>
-                <p class="text-xs sm:text-sm text-cocoa">Rehberlik ve Psikolojik Danışma Birimi • Aile Yılı Özel E-Bülteni</p>
+            <!-- Kapanış Sözü Bandı -->
+            <div class="bg-gradient-to-br from-espresso to-[#5B4338] text-cream rounded-3xl p-7 sm:p-10 text-center shadow-sm">
+                <blockquote class="font-serif italic text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-4">
+                    “Çocuklarımız bizim söylediklerimizi değil, onlara nasıl hissettirdiğimizi ömür boyu hatırlarlar. Evin içindeki en güçlü koruyucu kalkan, koşulsuz sevgi ve dinlenildiğini bilmektir.”
+                </blockquote>
+                <span class="text-xs sm:text-sm font-bold text-[#E7D5C2]">
+                    — Gülen Muharrem Pakoğlu Ortaokulu • Rehberlik ve Psikolojik Danışma Servisi
+                </span>
             </div>
         </section>
 
-        <!-- ALT SAYFA GEÇİŞ KONTROLLERİ -->
-        <div class="mt-10 pt-6 border-t border-sandDark flex items-center justify-between gap-4 no-print">
-            <button id="prevPageBtn" onclick="changePage(-1)" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-white border border-sandDark text-espresso hover:bg-sand font-semibold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                Önceki Sayfa
+        <!-- ALT ÖNCEKİ / SONRAKİ SAYFA BUTONLARI -->
+        <div class="mt-8 pt-5 border-t border-borderSand flex items-center justify-between gap-3 no-print">
+            <button id="prevBtn" onclick="changePage(-1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-white border border-borderSand hover:border-terracotta text-espresso font-bold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                ← Önceki Sayfa
             </button>
-
-            <span id="pageIndicator" class="text-xs sm:text-sm font-bold text-cocoa bg-sand px-3.5 py-1.5 rounded-full">Sayfa 1 / 6</span>
-
-            <button id="nextPageBtn" onclick="changePage(1)" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-                Sonraki Sayfa
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <span id="pageIndicator" class="text-xs sm:text-sm font-extrabold text-muted bg-sand px-3.5 py-1.5 rounded-full">
+                Sayfa 1 / 6
+            </span>
+            <button id="nextBtn" onclick="changePage(1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                Sonraki Sayfa →
             </button>
         </div>
-
     </main>
 
-    <!-- JAVASCRIPT: TÜM ETKİLEŞİMLİ BİLEŞENLER -->
+    <!-- ALT BİLGİ -->
+    <footer class="bg-sand border-t border-borderSand text-center py-5 px-4 text-xs sm:text-sm text-muted">
+        <strong class="text-espresso">Gülen Muharrem Pakoğlu Ortaokulu — Rehberlik ve Psikolojik Danışma Servisi</strong><br>
+        Aile Yılı Özel Dijital E-Bülteni • <em>Gönül Köprümüz: Aile</em>
+    </footer>
+
+    <!-- ETKİLEŞİM SCRIPTLERİ -->
     <script>
         // ==========================================
-        // 1. SAYFA NAVİGASYON YÖNETİMİ
+        // 1. SAYFA GEÇİŞLERİ
         // ==========================================
         let currentPage = 1;
         const totalPages = 6;
 
-        function goToPage(pageNum) {
-            if (pageNum < 1 || pageNum > totalPages) return;
-            currentPage = pageNum;
+        function goToPage(num) {
+            if (num < 1 || num > totalPages) return;
+            currentPage = num;
 
-            // Sayfaları güncelle
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-            document.getElementById(`page-${currentPage}`).classList.add('active');
+            document.getElementById('page-' + currentPage).classList.add('active');
 
-            // Üst sekme stillerini güncelle
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                const p = parseInt(btn.getAttribute('data-page'));
+                const p = parseInt(btn.getAttribute('data-page'), 10);
                 if (p === currentPage) {
-                    btn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-terracotta text-white shadow-sm';
+                    btn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-terracotta text-white shadow-sm';
                     btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
                 } else {
-                    btn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-cocoa hover:bg-sand hover:text-espresso';
+                    btn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-white border border-borderSand text-muted hover:border-terracotta hover:text-terracottaDark';
                 }
             });
 
-            // Alt göstergeleri güncelle
             document.getElementById('pageIndicator').textContent = `Sayfa ${currentPage} / ${totalPages}`;
-            document.getElementById('prevPageBtn').disabled = (currentPage === 1);
-            document.getElementById('nextPageBtn').disabled = (currentPage === totalPages);
-
+            document.getElementById('prevBtn').disabled = (currentPage === 1);
+            document.getElementById('nextBtn').disabled = (currentPage === totalPages);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -616,422 +522,453 @@
         }
 
         // ==========================================
-        // 2. SAYFA 2: SORU DÖNÜŞÜM KARTLARI
+        // 2. KAPAK GÖRSELİ YEDEK VE YEREL ÖNİZLEME
         // ==========================================
-        const questionData = [
+        function handleCoverError() {
+            document.getElementById('coverImageWrap').classList.add('hidden');
+            document.getElementById('coverFallback').classList.remove('hidden');
+        }
+
+        function previewLocalCover(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('coverImage');
+                img.src = e.target.result;
+                document.getElementById('coverImageWrap').classList.remove('hidden');
+                document.getElementById('coverFallback').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==========================================
+        // 3. SAYFA 2: SORU DÖNÜŞÜM KARTLARI
+        // ==========================================
+        const transformData = [
             {
-                classic: "Bugün okul nasıldı?",
-                better: "Bugün seni en çok güldüren veya şaşırtan ne oldu?",
-                note: "Genel sorulara çocuk 'İyi' deyip geçer; spesifik ve duygu odaklı sorular sohbeti açar."
+                oldQ: "“Bugün okul nasıldı?”",
+                newQ: "“Bugün okulda seni en çok şaşırtan veya güldüren an hangisiydi?”",
+                why: "Tek kelimelik ‘İyiydi’ cevabı yerine günün belirli bir anını hatırlamasını sağlar."
             },
             {
-                classic: "Sınavdan kaç aldın?",
-                better: "Bu sınavda en kolay ve en zor bulduğun kısım hangisiydi?",
-                note: "Sadece puana değil çabaya ve sürece odaklanmak sınav kaygısını azaltır."
+                oldQ: "“Ödevlerini bitirdin mi?”",
+                newQ: "“Bugün yapman gerekenler arasında seni en çok zorlayan hangisi, nasıl planlamak istersin?”",
+                why: "Kontrol eden değil, sorumluluğuna destek olan bir yaklaşım sunar."
             },
             {
-                classic: "Neden yine odandasın?",
-                better: "Biraz yalnız kalmaya ihtiyacın var gibi görünüyor; sohbet etmek istersen buradayım.",
-                note: "Ergenlikte mahremiyet ihtiyacına saygı duymak, çocuğun size güvenle yaklaşmasını sağlar."
+                oldQ: "“Bu sınavdan neden düşük aldın?”",
+                newQ: "“Bu sınavda hangi konular sana daha zor geldi? Bir sonraki için neyi farklı deneyebiliriz?”",
+                why: "Suçluluk duygusu yerine çözüm odaklı düşünme becerisini geliştirir."
             },
             {
-                classic: "Dersini çalıştın mı?",
-                better: "Bugünkü planında sana yardımcı olabileceğim bir konu var mı?",
-                note: "Kontrolcü dil yerine destekleyici dil kullanmak sorumluluk bilincini artırır."
+                oldQ: "“Bütün gün elinde telefon var!”",
+                newQ: "“Şu an izlediğin veya oynadığın şey ilgini çok çekmiş görünüyor; bitince bana da anlatır mısın, sonra birlikte çay içelim mi?”",
+                why: "Savunmaya geçmesini önler, ilgisine saygı duyarak gerçek hayata yumuşak geçiş açar."
             },
             {
-                classic: "Arkadaşlarınla kavga mı ettin?",
-                better: "Bugün canını sıkan bir şey olmuş gibi, anlatmak ister misin?",
-                note: "Ön yargısız yaklaşım, çocuğun savunmaya geçmeden duygusunu paylaşmasını kolaylaştırır."
+                oldQ: "“Arkadaşlarınla aran iyi mi?”",
+                newQ: "“Teneffüslerde en çok kiminle vakit geçirirken rahat hissediyorsun?”",
+                why: "Sosyal çevresini ve duygusal güven alanını daha yakından tanımanızı sağlar."
             },
             {
-                classic: "Bu not ne böyle, hiç çalışmamışsın!",
-                better: "Bu sonuç seni nasıl hissettirdi? Bir sonraki sefer için neyi farklı yapabiliriz?",
-                note: "Suçlamak yerine çözüm odaklı konuşmak özgüveni korur ve öğrenme motivasyonunu canlı tutar."
+                oldQ: "“Ben senin yaşındayken böyle değildim!”",
+                newQ: "“Senin yaşındayken benzer bir durumda ben de zorlanmıştım. Senin şu an neye ihtiyacın var?”",
+                why: "Kıyaslama duvarını yıkıp empati ve anlayış köprüsü kurar."
             }
         ];
 
-        let allQuestionsFlipped = false;
+        function renderTransformCards() {
+            const grid = document.getElementById('transformGrid');
+            grid.innerHTML = '';
+            transformData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white border border-borderSand hover:border-terracotta rounded-2xl p-5 shadow-sm cursor-pointer transition-all';
+                card.dataset.flipped = 'false';
 
-        function renderQuestionCards() {
-            const grid = document.getElementById('questionCardsGrid');
-            grid.innerHTML = questionData.map((item, idx) => `
-                <div onclick="toggleQuestionCard(${idx})" id="q-card-${idx}" data-flipped="false"
-                     class="bg-white border border-sandDark hover:border-terracotta/50 rounded-2xl p-5 shadow-sm cursor-pointer transition-all duration-300 flex flex-col justify-between min-h-[175px]">
-                    <div class="q-front">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-cocoa/70 bg-sand px-2.5 py-1 rounded-lg">Sohbeti Kapatan Soru</span>
-                            <span class="text-xs font-semibold text-terracotta">Dönüştür ↻</span>
+                const renderFront = () => {
+                    card.className = 'bg-white border border-borderSand hover:border-terracotta rounded-2xl p-5 shadow-sm cursor-pointer transition-all';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between text-xs font-extrabold uppercase text-terracottaDark mb-2">
+                            <span>Alışıldık Soru</span>
+                            <span>Dönüştürmek için tıkla ↻</span>
                         </div>
-                        <p class="font-serif text-lg sm:text-xl font-bold text-espresso">"${item.classic}"</p>
-                    </div>
-                    <div class="q-back hidden card-pop">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-white bg-sage px-2.5 py-1 rounded-lg">Bağ Kuran Alternatif</span>
-                            <span class="text-xs font-semibold text-cocoa">Geri Dön ↺</span>
+                        <p class="font-serif font-semibold text-base sm:text-lg text-espresso mb-2">${item.oldQ}</p>
+                        <p class="text-xs text-muted">Çoğu zaman kısa veya savunmacı yanıtlar doğurur.</p>
+                    `;
+                };
+
+                const renderBack = () => {
+                    card.className = 'bg-sageSoft border border-sage rounded-2xl p-5 shadow-sm cursor-pointer transition-all';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between text-xs font-extrabold uppercase text-sageDark mb-2">
+                            <span>Bağ Kuran Alternatif</span>
+                            <span>Geri çevir ↺</span>
                         </div>
-                        <p class="font-serif text-base sm:text-lg font-bold text-espresso mb-2">"${item.better}"</p>
-                        <p class="text-xs text-cocoa bg-sageLight/70 p-2.5 rounded-xl"><strong>PDR Notu:</strong> ${item.note}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
+                        <p class="font-serif font-semibold text-base sm:text-lg text-espresso mb-2">${item.newQ}</p>
+                        <p class="text-xs text-espresso/85"><strong>Neden işe yarar?</strong> ${item.why}</p>
+                    `;
+                };
 
-        function toggleQuestionCard(idx) {
-            const card = document.getElementById(`q-card-${idx}`);
-            const isFlipped = card.getAttribute('data-flipped') === 'true';
-            setCardState(card, !isFlipped);
-        }
+                renderFront();
+                card.addEventListener('click', () => {
+                    const isFlipped = card.dataset.flipped === 'true';
+                    card.dataset.flipped = isFlipped ? 'false' : 'true';
+                    if (isFlipped) renderFront(); else renderBack();
+                });
 
-        function setCardState(card, flip) {
-            card.setAttribute('data-flipped', flip ? 'true' : 'false');
-            card.querySelector('.q-front').classList.toggle('hidden', flip);
-            card.querySelector('.q-back').classList.toggle('hidden', !flip);
-            card.classList.toggle('bg-sageLight/25', flip);
-            card.classList.toggle('border-sage/50', flip);
-        }
-
-        function toggleAllQuestions() {
-            allQuestionsFlipped = !allQuestionsFlipped;
-            questionData.forEach((_, idx) => {
-                setCardState(document.getElementById(`q-card-${idx}`), allQuestionsFlipped);
+                grid.appendChild(card);
             });
-            document.getElementById('toggleAllQuestionsBtn').textContent = allQuestionsFlipped ? 'Tümünü Kapat' : 'Tümünü Dönüştür';
         }
 
         // ==========================================
-        // 3. SAYFA 3: DİJİTAL DENGE SÖZLEŞMESİ
+        // 4. SAYFA 3: DİJİTAL DENGE SÖZLEŞMESİ (localStorage)
         // ==========================================
+        const defaultRules = [
+            "Akşam yemeklerinde telefon, tablet ve televizyonu kapatıp birbirimizle sohbet ederiz.",
+            "Uyku kalitemizi korumak için yatmadan en az 45 dakika önce ekranları dinlenmeye bırakırız.",
+            "Ödev ve günlük sorumluluklar tamamlandıktan sonra önceden belirlenen ekran süresini kullanırız.",
+            "Oyun, sosyal medya veya videolarda rahatsız edici bir durumla karşılaştığımızda çekinmeden ailece paylaşırız.",
+            "Haftada en az bir akşamı ‘Ekransız Aile Saati’ ilan eder, birlikte oyun oynar veya sohbet ederiz."
+        ];
+
+        let contractState = {
+            familyName: '',
+            contractDate: '',
+            parentSign: '',
+            childSign: '',
+            rules: defaultRules.map(text => ({ text, checked: true }))
+        };
+
+        try {
+            const saved = localStorage.getItem('gmp_contract_v2');
+            if (saved) contractState = JSON.parse(saved);
+        } catch (e) {}
+
+        function saveContract() {
+            contractState.familyName = document.getElementById('familyName').value;
+            contractState.contractDate = document.getElementById('contractDate').value;
+            contractState.parentSign = document.getElementById('parentSign').value;
+            contractState.childSign = document.getElementById('childSign').value;
+            try {
+                localStorage.setItem('gmp_contract_v2', JSON.stringify(contractState));
+            } catch (e) {}
+        }
+
+        function renderContract() {
+            document.getElementById('familyName').value = contractState.familyName || '';
+            document.getElementById('contractDate').value = contractState.contractDate || '';
+            document.getElementById('parentSign').value = contractState.parentSign || '';
+            document.getElementById('childSign').value = contractState.childSign || '';
+
+            const ul = document.getElementById('contractRules');
+            ul.innerHTML = '';
+            contractState.rules.forEach((rule, idx) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-3 p-3 rounded-xl bg-cream border border-borderSand/70';
+                li.innerHTML = `
+                    <input type="checkbox" id="rule-${idx}" ${rule.checked ? 'checked' : ''} class="mt-1 w-4 h-4 accent-sage cursor-pointer shrink-0">
+                    <label for="rule-${idx}" class="text-sm text-espresso cursor-pointer flex-1"></label>
+                `;
+                li.querySelector('label').textContent = rule.text;
+                li.querySelector('input').addEventListener('change', (e) => {
+                    contractState.rules[idx].checked = e.target.checked;
+                    saveContract();
+                });
+                ul.appendChild(li);
+            });
+        }
+
         function addCustomRule() {
             const input = document.getElementById('customRuleInput');
-            const text = input.value.trim();
-            if (!text) return;
-
-            const list = document.getElementById('contractRulesList');
-            const label = document.createElement('label');
-            label.className = 'flex items-start gap-3 p-3 rounded-xl bg-honeyLight/60 hover:bg-honeyLight cursor-pointer transition card-pop';
-            label.innerHTML = `
-                <input type="checkbox" checked class="mt-1 w-4 h-4 accent-terracotta rounded cursor-pointer">
-                <span class="text-sm text-espresso font-medium">${text.replace(/</g, '&lt;')}</span>
-            `;
-            list.appendChild(label);
+            const val = input.value.trim();
+            if (!val) return;
+            contractState.rules.push({ text: val, checked: true });
             input.value = '';
-        }
-
-        function approveContract() {
-            const family = document.getElementById('familyNameInput').value.trim() || 'Ailemiz';
-            const checkedCount = document.querySelectorAll('#contractRulesList input[type="checkbox"]:checked').length;
-            const msgBox = document.getElementById('contractSuccessMsg');
-            const detail = document.getElementById('contractSuccessDetail');
-
-            detail.textContent = `${family} için toplam ${checkedCount} ortak kural belirlendi. Bu sözleşmeyi yazdırıp evde herkesin görebileceği bir yere asabilirsiniz.`;
-            msgBox.classList.remove('hidden');
+            renderContract();
+            saveContract();
         }
 
         // ==========================================
-        // 4. SAYFA 4: AKTİVİTELER, MEYDAN OKUMA, SOHBET KARTLARI
+        // 5. SAYFA 4: AKTİVİTELER, MEYDAN OKUMA, SOHBET KARTLARI
         // ==========================================
-        const activitiesData = [
+        const activities = [
             {
-                title: "Mutfakta Şef Değişimi",
-                cat: "mutfak",
-                catLabel: "Mutfakta",
-                desc: "Akşam yemeğinin menüsünü ve yönetimini çocuğunuz üstlensin; siz onun yardımcı şefi olun. Karar verme ve sorumluluk becerisi için harikadır."
+                cat: 'mutfak',
+                tag: 'Mutfak & Sohbet • 40 dk',
+                title: 'Aile Şefi Gecesi',
+                desc: 'Bu akşam mutfağın şefi çocuğunuz olsun! Menüyü birlikte seçin, siz yardımcı aşçı olun. Sorumluluk duygusu ve özgüven için harika bir fırsattır.'
             },
             {
-                title: "Ev İçi Münazara Gecesi",
-                cat: "sohbet",
-                catLabel: "Sohbet & Oyun",
-                desc: "Eğlenceli bir konu seçin (ör. 'Zaman makinesi olsa geçmişe mi geleceğe mi gidilmeli?') ve ailece tez-antitez üretin."
+                cat: 'yaratici',
+                tag: 'Yaratıcı & Anı • 30 dk',
+                title: 'Eski Fotoğraf Albümü Yolculuğu',
+                desc: 'Anne-babanın çocukluk veya gençlik fotoğraflarına birlikte bakın. Kendi ortaokul anılarınızı ve o dönemki heyecanlarınızı anlatın.'
             },
             {
-                title: "Aile Tarihi & Fotoğraf Dedektifliği",
-                cat: "uretim",
-                catLabel: "Üretim & Keşif",
-                desc: "Eski fotoğraf albümlerini çıkarın; sizin ortaokul yıllarınızdaki anılarınızı ve aile büyüklerinin hikâyelerini birlikte keşfedin."
+                cat: 'oyun',
+                tag: 'Oyun & Hareket • 35 dk',
+                title: 'Evde Bilgi Yarışması',
+                desc: 'Herkes kendi ilgi alanından 5 soru hazırlasın (çocuğunuz oyun/müzik, siz tarih/günlük yaşam). Hem çok eğlenecek hem birbirinizin dünyasını tanıyacaksınız.'
             },
             {
-                title: "Kutu Oyunu & Strateji Turnuvası",
-                cat: "sohbet",
-                catLabel: "Sohbet & Oyun",
-                desc: "Haftalık mini puan tablolu satranç, mangala, scrabble veya tabu gecesi düzenleyin. Kazanmayı da kaybetmeyi de keyifle deneyimleyin."
+                cat: 'yaratici',
+                tag: 'Yaratıcı & Anı • 25 dk',
+                title: 'Aile Zaman Kapsülü',
+                desc: 'Bir kavanoza herkes bu yılki hayalini, en sevdiği şarkıyı ve birbirine bir teşekkür notunu yazıp koysun. Gelecek yıl aynı tarihte birlikte açın.'
             },
             {
-                title: "Birlikte Kendin Yap / Tamirat",
-                cat: "uretim",
-                catLabel: "Üretim & Keşif",
-                desc: "Evdeki küçük bir onarımı, kitaplık düzenlemesini veya saksı değişimini birlikte yapın. Ortak bir eser üretmek aidiyet hissini güçlendirir."
+                cat: 'oyun',
+                tag: 'Oyun & Hareket • 30 dk',
+                title: 'Tersine Roller Akşamı',
+                desc: '30 dakikalığına roller değişsin: Çocuğunuz ebeveyn, siz ortaokul öğrencisi olun. Birbirinizi sevgiyle taklit etmek empatiyi ve kahkahayı artırır.'
             },
             {
-                title: "Mum Işığında Hikâye Zinciri",
-                cat: "sohbet",
-                catLabel: "Sohbet & Oyun",
-                desc: "Elektrikler kesilmiş gibi 30 dakika tüm ekranları kapatın ve sırayla birer cümle ekleyerek ortak bir macera hikâyesi uydurun."
+                cat: 'mutfak',
+                tag: 'Mutfak & Sohbet • 20 dk',
+                title: 'Çay & İltifat Çemberi',
+                desc: 'Akşam çayında herkes yanındakine o hafta onda beğendiği somut bir davranışı söylesin (örn: “Kardeşine sabırlı davrandığın için gurur duydum”).'
             }
         ];
 
-        function filterActivities(cat) {
-            // Buton stillerini güncelle
-            document.querySelectorAll('.act-filter-btn').forEach(btn => {
-                const isActive = btn.getAttribute('data-cat') === cat;
-                btn.className = isActive
-                    ? 'act-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-terracotta text-white'
-                    : 'act-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sand text-cocoa hover:bg-sandDark';
+        function renderActivities(filter = 'hepsi') {
+            const grid = document.getElementById('activityGrid');
+            grid.innerHTML = '';
+            activities.filter(a => filter === 'hepsi' || a.cat === filter).forEach(a => {
+                const div = document.createElement('div');
+                div.className = 'bg-cream border border-borderSand rounded-2xl p-4';
+                div.innerHTML = `
+                    <div class="text-xs font-extrabold text-sageDark mb-1">${a.tag}</div>
+                    <h4 class="font-serif font-bold text-base text-espresso mb-1.5">${a.title}</h4>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">${a.desc}</p>
+                `;
+                grid.appendChild(div);
             });
-
-            const filtered = cat === 'tumu' ? activitiesData : activitiesData.filter(a => a.cat === cat);
-            const grid = document.getElementById('activitiesGrid');
-            grid.innerHTML = filtered.map(a => `
-                <div class="bg-white border border-sandDark rounded-2xl p-5 shadow-sm card-pop">
-                    <span class="inline-block text-xs font-bold text-sage bg-sageLight px-2.5 py-1 rounded-lg mb-2">${a.catLabel}</span>
-                    <h4 class="font-serif text-lg font-bold text-espresso mb-1.5">${a.title}</h4>
-                    <p class="text-xs sm:text-sm text-cocoa leading-relaxed">${a.desc}</p>
-                </div>
-            `).join('');
         }
 
-        // 7 Günlük Meydan Okuma (localStorage destekli)
+        function filterActivities(cat, btn) {
+            document.querySelectorAll('.act-filter').forEach(b => {
+                b.className = 'act-filter px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-cream text-muted border border-borderSand hover:border-sage';
+            });
+            btn.className = 'act-filter px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-sage text-white border border-sage';
+            renderActivities(cat);
+        }
+
+        // 7 Günlük Meydan Okuma
         const challengeDays = [
-            "1. Gün: Akşam yemeğinde herkes günün en iyi 1 anını paylaşsın.",
-            "2. Gün: Eski bir aile fotoğrafına bakıp o günün hikâyesini konuşun.",
-            "3. Gün: Çocuğunuzun seçtiği bir şarkıyı birlikte dinleyip üzerine sohbet edin.",
-            "4. Gün: Akşam çayını/meyvesini birlikte hazırlayıp 15 dakika ekransız oturun.",
-            "5. Gün: Çocuğunuzdan size kendi ilgi duyduğu bir konuyu (oyun, spor, müzik) öğretmesini isteyin.",
-            "6. Gün: Birbirinize takdir ettiğiniz bir özelliğinizi söyleyin.",
-            "7. Gün: Hafta sonu için birlikte 1 saatlik keyifli bir aile etkinliği planlayın."
+            { day: "1. Gün", task: "Çocuğunuzun sevdiği bir şarkıyı birlikte dinleyin ve o şarkıyı neden sevdiğini sorun." },
+            { day: "2. Gün", task: "Bugün ders veya not konuşmadan yalnızca hayallerinden ve merak ettiklerinden sohbet edin." },
+            { day: "3. Gün", task: "Akşam yemeğini veya çayı mutfakta el birliğiyle hazırlayın." },
+            { day: "4. Gün", task: "Çocuğunuzun çantasına veya masasına küçük, sıcak bir teşekkür/sevgi notu bırakın." },
+            { day: "5. Gün", task: "Telefonları başka bir odaya bırakıp 20 dakika kutu oyunu veya kelime oyunu oynayın." },
+            { day: "6. Gün", task: "Birlikte kısa bir mahalle yürüyüşüne çıkın veya balkonda gökyüzünü izleyip sohbet edin." },
+            { day: "7. Gün", task: "Haftanın değerlendirmesini yapın: ‘Bu hafta en çok hangi anımız hoşuna gitti?’" }
         ];
 
-        let challengeState = JSON.parse(localStorage.getItem('gmp_aile_challenge') || '[]');
-        if (challengeState.length !== 7) challengeState = [false, false, false, false, false, false, false];
+        let doneDays = [];
+        try {
+            const savedDays = localStorage.getItem('gmp_challenge_v2');
+            if (savedDays) doneDays = JSON.parse(savedDays);
+        } catch (e) {}
 
         function renderChallenge() {
-            const list = document.getElementById('challengeList');
-            list.innerHTML = challengeDays.map((text, idx) => `
-                <label class="flex items-start gap-3 p-3.5 rounded-2xl border transition cursor-pointer ${challengeState[idx] ? 'bg-sageLight/70 border-sage/40' : 'bg-cream/60 border-sandDark hover:bg-sand/40'}">
-                    <input type="checkbox" ${challengeState[idx] ? 'checked' : ''} onchange="toggleChallengeDay(${idx})" class="mt-1 w-4 h-4 accent-sage rounded cursor-pointer">
-                    <span class="text-xs sm:text-sm ${challengeState[idx] ? 'line-through text-cocoa/70' : 'text-espresso font-medium'}">${text}</span>
-                </label>
-            `).join('');
+            const grid = document.getElementById('challengeGrid');
+            grid.innerHTML = '';
+            challengeDays.forEach((c, idx) => {
+                const isDone = doneDays.includes(idx);
+                const label = document.createElement('label');
+                label.className = `flex items-start gap-3 p-3.5 rounded-xl border transition cursor-pointer ${isDone ? 'bg-sageSoft border-sage' : 'bg-cream/60 border-borderSand hover:bg-sand/40'}`;
+                label.innerHTML = `
+                    <input type="checkbox" ${isDone ? 'checked' : ''} class="mt-1 w-4 h-4 accent-sage cursor-pointer shrink-0">
+                    <div>
+                        <strong class="text-xs font-extrabold text-terracottaDark block">${c.day}</strong>
+                        <span class="text-xs sm:text-sm text-espresso">${c.task}</span>
+                    </div>
+                `;
+                label.querySelector('input').addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        if (!doneDays.includes(idx)) doneDays.push(idx);
+                    } else {
+                        doneDays = doneDays.filter(d => d !== idx);
+                    }
+                    try { localStorage.setItem('gmp_challenge_v2', JSON.stringify(doneDays)); } catch (err) {}
+                    renderChallenge();
+                });
+                grid.appendChild(label);
+            });
 
-            const doneCount = challengeState.filter(Boolean).length;
-            const percent = Math.round((doneCount / 7) * 100);
-            document.getElementById('challengePercent').textContent = `%${percent}`;
-            document.getElementById('challengeProgressBar').style.width = `${percent}%`;
-            document.getElementById('challengeCongrats').classList.toggle('hidden', doneCount < 7);
+            const pct = Math.round((doneDays.length / challengeDays.length) * 100);
+            document.getElementById('challengeProgress').style.width = pct + '%';
+            document.getElementById('challengeCounter').textContent = `${doneDays.length} / 7 Tamamlandı`;
+            document.getElementById('challengeCongrats').classList.toggle('hidden', doneDays.length < 7);
         }
 
-        function toggleChallengeDay(idx) {
-            challengeState[idx] = !challengeState[idx];
-            localStorage.setItem('gmp_aile_challenge', JSON.stringify(challengeState));
-            renderChallenge();
-        }
-
-        // Sohbet Kartları
-        const chatCards = [
-            "Bugün bir süper gücün olsaydı hangisini seçerdin ve okulda arkadaşların için nasıl kullanırdın?",
-            "Ailemizin bir sloganı olsaydı sence ne olurdu?",
-            "Anne/baba, benim yaşımdayken en çok neyden çekinirdin veya neye çok gülerdin?",
-            "Eğer bir günlüğüne okuldaki kuralları sen belirleseydin ilk neyi değiştirirdin?",
-            "Dünyanın herhangi bir yerine ailece ışınlanabilsek nereyi seçerdin?",
-            "Son bir ayda seni en çok gururlandıran küçük veya büyük şey ne oldu?",
-            "Bir film karakteriyle öğle yemeği yeme şansın olsa kimi seçerdin?",
-            "Sence gerçek bir arkadaşta bulunması gereken en önemli 2 özellik nedir?",
-            "Evde birlikte yaptığımız şeylerden en çok hangisi seni mutlu ediyor?",
-            "10 yıl sonraki kendine tek cümlelik bir not bıraksan ne yazardın?"
+        // 8 Soruluk Akşam Yemeği Sohbet Kartları
+        const chatQuestions = [
+            "Eğer bir süper gücün olsaydı ve bunu sadece başkalarına yardım etmek için kullanabilseydin, neyi seçerdin?",
+            "Sence ailemizin en komik veya en unutulmaz anısı hangisi?",
+            "Bir günlüğüne okul müdürü olsaydın, okulda değiştireceğin ilk kural ne olurdu?",
+            "Son zamanlarda başardığın ve kendinle gurur duyduğun küçük bir şey var mı?",
+            "Tarihte veya gelecekte herhangi bir güne ışınlanabilsen, nereye gitmek isterdin?",
+            "Sence iyi bir arkadaşta mutlaka olması gereken 3 özellik nedir?",
+            "Eğer ailemizin bir mottosu (sloganı) olsaydı, ne yazardık?",
+            "Seni zorlayan bir durum olduğunda bizden en çok nasıl bir destek görmek hoşuna gider?"
         ];
-        let currentChatIdx = 0;
+        let chatIdx = 0;
 
-        function drawChatCard() {
-            let nextIdx;
-            do {
-                nextIdx = Math.floor(Math.random() * chatCards.length);
-            } while (nextIdx === currentChatIdx);
-            currentChatIdx = nextIdx;
+        function showChatCard() {
+            document.getElementById('chatQuestionText').textContent = `“${chatQuestions[chatIdx]}”`;
+        }
 
-            const box = document.getElementById('chatCardBox');
-            box.classList.remove('card-pop');
-            void box.offsetWidth; // Reflow
-            box.classList.add('card-pop');
-
-            document.getElementById('chatCardNumber').textContent = `Kart #${currentChatIdx + 1} / ${chatCards.length}`;
-            document.getElementById('chatCardText').textContent = `"${chatCards[currentChatIdx]}"`;
+        function nextChatCard() {
+            chatIdx = (chatIdx + 1) % chatQuestions.length;
+            showChatCard();
         }
 
         // ==========================================
-        // 5. SAYFA 5: KÜLTÜR, SANAT & KEŞİF
+        // 6. SAYFA 5: KÜLTÜR, SANAT & KEŞİF
         // ==========================================
-        const moviesData = [
+        const movies = [
+            {
+                title: "Ters Yüz (Inside Out 1 & 2)",
+                desc: "Duyguların dünyasını ve özellikle ergenliğe geçişteki yeni duyguları (kaygı, utanç, kıskançlık) harika bir dille anlatan animasyon.",
+                question: "“Filmde bugün senin zihnindeki kontrol panelinde en çok hangi duygu söz sahibiydi? Zor duygular geldiğinde ona nasıl yer açabiliriz?”"
+            },
             {
                 title: "Mucize (Wonder)",
-                meta: "Aile • Empati ve Nezaket",
-                desc: "Farklılıklarıyla okula başlayan Auggie'nin hem arkadaşlık hem de aile desteğiyle kurduğu ilham verici hikâye.",
-                question: "İzledikten sonra konuşun: 'Haklı olmak ile nazik olmak arasında seçim yapman gerekse hangisini seçerdin?'"
+                desc: "Farklılıkları kabul etme, akran zorbalığıyla baş etme ve aile desteğinin bir çocuğun hayatındaki gücünü gösteren sıcacık bir film.",
+                question: "“Filmdeki ‘Haklı olmakla nazik olmak arasında seçim yapman gerekirse nazik olmayı seç’ sözü hakkında ne düşünüyorsun?”"
             },
             {
-                title: "Ters Yüz (Inside Out)",
-                meta: "Animasyon • Duygusal Farkındalık",
-                desc: "Ergenliğe adım atan Riley'nin zihnindeki Neşe, Üzüntü, Öfke ve Korku duygularının uyumunu anlatan başyapıt.",
-                question: "İzledikten sonra konuşun: 'Sence üzüntü duygusu hayatımızda neden gereklidir?'"
-            },
-            {
-                title: "Rüzgarı Dizginleyen Çocuk",
-                meta: "Biyografi • Azim ve Üretim",
-                desc: "İmkânsızlıklar içinde köyünü kuraklıktan kurtarmak için rüzgar türbini yapan genç William'ın gerçek öyküsü.",
-                question: "İzledikten sonra konuşun: 'Bir engelle karşılaştığımızda pes etmemek için nelerden güç alabiliriz?'"
+                title: "Coco",
+                desc: "Aile bağları, kuşaklar arası sevgi ve hayallerin peşinden giderken köklere sahip çıkmayı anlatan dokunaklı bir yapım.",
+                question: "“Ailemizden gelecek kuşaklara aktarmak isteyeceğin en güzel gelenek veya değer hangisi olurdu?”"
             }
         ];
 
-        const booksData = [
+        const books = [
             {
-                title: "Küçük Prens",
-                author: "Antoine de Saint-Exupéry",
-                desc: "Büyüklerin dünyasına çocuk gözüyle bakan, dostluk ve sorumluluk üzerine zamansız bir klasik.",
-                question: "Okuduktan sonra konuşun: 'Sence insan gerçekten sadece kalbiyle mi doğruyu görebilir?'"
+                title: "Geliştiren Anne-Baba — Doğan Cüceloğlu",
+                desc: "Çocukla korku kültürü yerine değerler ve sevgi temelli bir iletişim kurmanın yollarını yalın örneklerle anlatır.",
+                question: "“Evimizde ‘seni seviyorum çünkü...’ yerine koşulsuz kabulü hissettiren hangi ifadeleri daha sık kullanabiliriz?”"
             },
             {
-                title: "Momo",
-                author: "Michael Ende",
-                desc: "Zamanı çalanlara karşı dinlemenin ve gerçek dostluğun gücünü anlatan sürükleyici bir roman.",
-                question: "Okuduktan sonra konuşun: 'Gün içinde zamanımızı en çok neler çalıyor ve bunu nasıl dengeleyebiliriz?'"
+                title: "Ergenlik Döneminde İletişim — Haluk Yavuzer",
+                desc: "Ortaokul ve lise dönemindeki fiziksel, duygusal ve sosyal değişimleri ebeveyn gözüyle anlamaya yardımcı temel bir başvuru kaynağı.",
+                question: "“Çocuğumuzun büyüdüğünü ve kendi kararlarını almaya başladığını ona hangi günlük sorumluluklarla hissettirebiliriz?”"
             },
             {
-                title: "Sevgiyle Büyütmek (Veli Önerisi)",
-                author: "Ebeveynlik & Ergenlik Rehberi",
-                desc: "Ergenlik döneminde çocuğun özerklik ihtiyacını desteklerken sağlıklı sınırlar koyma yaklaşımı.",
-                question: "Kendinize sorun: 'Çocuğuma öğüt vermeden önce onu sadece dinlediğim anları nasıl artırabilirim?'"
+                title: "Çocuğunuzla İş Birliği Yapın — Adele Faber & Elaine Mazlish",
+                desc: "Günlük ev içi tartışmaları azaltan, empatik dinleme ve sağlıklı sınır koyma becerilerini pratik diyaloglarla sunar.",
+                question: "“Bu hafta bir anlaşmazlık yaşadığımızda ‘emir vermek’ yerine durumu kısaca tarif edip çocuğumuzun fikrini sormayı deneyelim mi?”"
             }
         ];
 
-        function renderCultureSection() {
-            document.getElementById('moviesGrid').innerHTML = moviesData.map((m, i) => `
-                <div class="bg-white border border-sandDark rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+        function renderMediaList(list, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-cream border border-borderSand rounded-2xl p-5 flex flex-col justify-between';
+                card.innerHTML = `
                     <div>
-                        <span class="text-xs font-bold text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-lg">${m.meta}</span>
-                        <h4 class="font-serif text-xl font-bold text-espresso mt-3 mb-1.5">${m.title}</h4>
-                        <p class="text-xs sm:text-sm text-cocoa leading-relaxed mb-4">${m.desc}</p>
+                        <h4 class="font-serif font-bold text-base sm:text-lg text-espresso mb-1.5">${item.title}</h4>
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed mb-4">${item.desc}</p>
                     </div>
                     <div>
-                        <button onclick="toggleSpoiler('movie-q-${i}')" class="w-full text-left flex items-center justify-between bg-sand/70 hover:bg-sand px-3.5 py-2.5 rounded-xl text-xs font-bold text-espresso transition cursor-pointer">
-                            <span>Birlikte Konuşalım</span>
-                            <span>▾</span>
+                        <button onclick="toggleTalk(this)" class="w-full text-left bg-white hover:bg-sand/50 border border-borderSand rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-terracottaDark transition cursor-pointer">
+                            Birlikte Konuşalım ▾
                         </button>
-                        <div id="movie-q-${i}" class="hidden mt-2 p-3 bg-honeyLight/70 rounded-xl text-xs text-espresso leading-relaxed card-pop">
-                            ${m.question}
+                        <div class="hidden mt-2.5 p-3.5 rounded-xl bg-sageSoft text-xs sm:text-sm text-espresso leading-relaxed">
+                            ${item.question}
                         </div>
                     </div>
-                </div>
-            `).join('');
-
-            document.getElementById('booksGrid').innerHTML = booksData.map((b, i) => `
-                <div class="bg-white border border-sandDark rounded-2xl p-5 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold text-sage bg-sageLight px-2.5 py-1 rounded-lg">${b.author}</span>
-                        <h4 class="font-serif text-xl font-bold text-espresso mt-3 mb-1.5">${b.title}</h4>
-                        <p class="text-xs sm:text-sm text-cocoa leading-relaxed mb-4">${b.desc}</p>
-                    </div>
-                    <div>
-                        <button onclick="toggleSpoiler('book-q-${i}')" class="w-full text-left flex items-center justify-between bg-sand/70 hover:bg-sand px-3.5 py-2.5 rounded-xl text-xs font-bold text-espresso transition cursor-pointer">
-                            <span>Birlikte Konuşalım</span>
-                            <span>▾</span>
-                        </button>
-                        <div id="book-q-${i}" class="hidden mt-2 p-3 bg-sageLight/70 rounded-xl text-xs text-espresso leading-relaxed card-pop">
-                            ${b.question}
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+                `;
+                container.appendChild(card);
+            });
         }
 
-        function toggleSpoiler(id) {
-            document.getElementById(id).classList.toggle('hidden');
+        function toggleTalk(btn) {
+            const box = btn.nextElementSibling;
+            const isHidden = box.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Birlikte Konuşalım ▾' : 'Sohbet Sorusunu Gizle ▴';
         }
 
         // ==========================================
-        // 6. SAYFA 6: İLETİŞİM TERMOMETRESİ & GERİ BİLDİRİM
+        // 7. SAYFA 6: İLETİŞİM TERMOMETRESİ
         // ==========================================
         const quizQuestions = [
-            "Çocuğum bir sorununu anlattığında hemen çözüm üretmek yerine önce onu sonuna kadar dinlerim.",
-            "Haftada en az birkaç kez ekranlar kapalıyken ailece sohbet ettiğimiz zamanlar oluştururuz.",
-            "Çocuğumun sadece sınav notlarını değil, gösterdiği çabayı ve olumlu davranışlarını da takdir ederim.",
-            "Evdeki kuralları (ekran, uyku, ders) belirlerken çocuğumun da fikrini alırım.",
-            "Hata yaptığımda çocuğumdan özür dilemekten veya yanıldığımı kabul etmekten çekinmem.",
-            "Çocuğumun arkadaş çevresini ve ilgi duyduğu konuları merakla, yargılamadan dinlerim."
+            "Haftada en az birkaç kez ekranlar kapalıyken ailece sohbet ediyoruz.",
+            "Çocuğumuz bir hata yaptığında önce onu yargılamadan dinlemeye çalışıyoruz.",
+            "Evdeki kuralları ve planları belirlerken çocuğumuzun da fikrini alıyoruz.",
+            "Sadece ders ve başarıyı değil, çabasını ve güzel davranışlarını da takdir ediyoruz.",
+            "Kendi duygularımızı (yorgunluk, sevinç, üzüntü) çocuğumuzla sağlıklı biçimde paylaşıyoruz.",
+            "Birlikte güldüğümüz, keyifli vakit geçirdiğimiz ortak rutinlerimiz var."
         ];
 
         function renderQuiz() {
             const container = document.getElementById('quizContainer');
-            container.innerHTML = quizQuestions.map((q, idx) => `
-                <div class="p-4 rounded-2xl bg-cream/70 border border-sandDark">
-                    <p class="text-sm font-semibold text-espresso mb-3">${idx + 1}. ${q}</p>
+            container.innerHTML = '';
+            quizQuestions.forEach((q, idx) => {
+                const div = document.createElement('div');
+                div.className = 'p-4 rounded-2xl bg-cream border border-borderSand';
+                div.innerHTML = `
+                    <p class="text-sm font-bold text-espresso mb-3">${idx + 1}. ${q}</p>
                     <div class="flex flex-wrap gap-2">
-                        <label class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-sandDark hover:border-sage cursor-pointer text-xs sm:text-sm">
-                            <input type="radio" name="q${idx}" value="3" class="accent-sage cursor-pointer"> Sıklıkla
+                        <label class="flex-1 min-w-[115px] flex items-center gap-2 bg-white border border-borderSand hover:border-sage rounded-xl px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+                            <input type="radio" name="q${idx}" value="3" class="accent-terracotta cursor-pointer"> Çoğu Zaman
                         </label>
-                        <label class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-sandDark hover:border-honey cursor-pointer text-xs sm:text-sm">
-                            <input type="radio" name="q${idx}" value="2" class="accent-honey cursor-pointer"> Bazen
+                        <label class="flex-1 min-w-[115px] flex items-center gap-2 bg-white border border-borderSand hover:border-ochre rounded-xl px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+                            <input type="radio" name="q${idx}" value="2" class="accent-terracotta cursor-pointer"> Bazen
                         </label>
-                        <label class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-sandDark hover:border-terracotta cursor-pointer text-xs sm:text-sm">
-                            <input type="radio" name="q${idx}" value="1" class="accent-terracotta cursor-pointer"> Nadiren
+                        <label class="flex-1 min-w-[115px] flex items-center gap-2 bg-white border border-borderSand hover:border-terracotta rounded-xl px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+                            <input type="radio" name="q${idx}" value="1" class="accent-terracotta cursor-pointer"> Geliştirebiliriz
                         </label>
                     </div>
-                </div>
-            `).join('');
+                `;
+                container.appendChild(div);
+            });
         }
 
         function calculateThermometer() {
             let total = 0;
-            for (let i = 0; i < quizQuestions.length; i++) {
-                const selected = document.querySelector(`input[name="q${i}"]:checked`);
-                if (!selected) {
-                    document.getElementById('quizErrorMsg').classList.remove('hidden');
-                    return;
+            let answered = 0;
+            quizQuestions.forEach((_, idx) => {
+                const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (sel) {
+                    total += parseInt(sel.value, 10);
+                    answered++;
                 }
-                total += parseInt(selected.value);
-            }
-            document.getElementById('quizErrorMsg').classList.add('hidden');
+            });
 
-            const resBox = document.getElementById('thermometerResult');
-            const badge = document.getElementById('thermoBadge');
-            const title = document.getElementById('thermoTitle');
-            const bar = document.getElementById('thermoBar');
-            const desc = document.getElementById('thermoDesc');
-
+            const resBox = document.getElementById('quizResult');
             resBox.classList.remove('hidden');
 
-            if (total >= 15) {
-                badge.textContent = "Yüksek Sıcaklık";
-                badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-sageLight text-sage";
-                title.textContent = "Sıcak ve Güvenli İklim";
-                bar.className = "h-full rounded-full transition-all duration-700 bg-sage";
-                bar.style.width = "92%";
-                desc.textContent = "Harika bir iletişim zemininiz var! Çocuğunuz evi kendini güvende hissettiği bir liman olarak görüyor. Bu güzel iklimi 4. sayfadaki sohbet kartları ve ortak aktivitelerle beslemeye devam edebilirsiniz.";
-            } else if (total >= 11) {
-                badge.textContent = "Orta Sıcaklık";
-                badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-honeyLight text-espresso";
-                title.textContent = "Gelişime Açık Ilık İklim";
-                bar.className = "h-full rounded-full transition-all duration-700 bg-honey";
-                bar.style.width = "64%";
-                desc.textContent = "Güzel bir bağınız var ancak günlük hayatın koşturmacası bazen iletişiminizi gölgeleyebiliyor. 2. sayfadaki Soru Dönüşüm Kartları ve 7 Günlük Meydan Okuma ile bu bağı hızla güçlendirebilirsiniz.";
-            } else {
-                badge.textContent = "Başlangıç Adımı";
-                badge.className = "inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-terracotta/15 text-terracotta";
-                title.textContent = "Birlikte Isınma Zamanı";
-                bar.className = "h-full rounded-full transition-all duration-700 bg-terracotta";
-                bar.style.width = "35%";
-                desc.textContent = "Ergenliğe geçiş dönemi bazen ebeveynleri zorlayabilir, bu çok normaldir. Kendinize yüklenmeden, her gün sadece 15 dakika yargısız dinleyerek ve küçük ortak aktivitelerle harika bir başlangıç yapabilirsiniz. PDR Birimimiz her zaman yanınızda!";
+            if (answered < quizQuestions.length) {
+                resBox.className = 'mt-5 p-5 rounded-2xl border border-ochre bg-ochreSoft text-espresso text-sm sm:text-base';
+                resBox.innerHTML = '<strong>Küçük bir hatırlatma:</strong> İletişim sıcaklığınızı görebilmek için lütfen 6 sorunun tamamını işaretleyin.';
+                return;
             }
-        }
 
-        function toggleFeedbackTag(btn) {
-            btn.classList.toggle('bg-terracotta');
-            btn.classList.toggle('text-white');
-            btn.classList.toggle('border-terracotta');
-            btn.classList.toggle('bg-cream');
-            btn.classList.toggle('text-espresso');
-        }
-
-        function submitFeedback() {
-            document.getElementById('feedbackThanks').classList.remove('hidden');
+            if (total >= 15) {
+                resBox.className = 'mt-5 p-5 rounded-2xl border border-sage bg-sageSoft text-espresso text-sm sm:text-base';
+                resBox.innerHTML = `
+                    <h4 class="font-serif font-bold text-lg text-sageDark mb-1">Sıcak ve Güvenli İklim (${total} / 18 Puan)</h4>
+                    <p>Evinizde çocuğunuzun kendini güvende ve değerli hissettiği çok güzel bir iletişim zemini var! Bu sıcaklığı korumak için 4. sayfadaki Sohbet Kartları ile rutininize yeni renkler katabilirsiniz.</p>
+                `;
+            } else if (total >= 11) {
+                resBox.className = 'mt-5 p-5 rounded-2xl border border-ochre bg-ochreSoft text-espresso text-sm sm:text-base';
+                resBox.innerHTML = `
+                    <h4 class="font-serif font-bold text-lg text-terracottaDark mb-1">Gelişmeye Açık, Umut Verici İklim (${total} / 18 Puan)</h4>
+                    <p>Ailenizde güçlü bağlar var; ancak günlük hayatın koşturmacası zaman zaman iletişimi kısaltabiliyor. Bu hafta <strong>7 Günlük Meydan Okuma</strong> ile günde 15 dakikalık kesintisiz bağ zamanı ayırmak harika bir adım olacaktır.</p>
+                `;
+            } else {
+                resBox.className = 'mt-5 p-5 rounded-2xl border border-terracotta bg-terracottaSoft text-espresso text-sm sm:text-base';
+                resBox.innerHTML = `
+                    <h4 class="font-serif font-bold text-lg text-terracottaDark mb-1">Taze Bir Başlangıç Zamanı (${total} / 18 Puan)</h4>
+                    <p>Yoğun tempo veya ergenlik döneminin getirdiği yeni dinamikler sizi biraz yormuş olabilir — bu çok doğal. Tek bir adımla başlayın: Bu akşam <strong>Soru Dönüşüm Kartları</strong>’ndan birini deneyin. İhtiyaç duyduğunuz her an <strong>Gülen Muharrem Pakoğlu Ortaokulu — Rehberlik ve Psikolojik Danışma Servisi</strong> olarak yanınızdayız.</p>
+                `;
+            }
         }
 
         // ==========================================
@@ -1039,10 +976,13 @@
         // ==========================================
         window.onload = function() {
             goToPage(1);
-            renderQuestionCards();
-            filterActivities('tumu');
+            renderTransformCards();
+            renderContract();
+            renderActivities('hepsi');
             renderChallenge();
-            renderCultureSection();
+            showChatCard();
+            renderMediaList(movies, 'movieGrid');
+            renderMediaList(books, 'bookGrid');
             renderQuiz();
         };
     </script>
